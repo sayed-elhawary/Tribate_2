@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:7
+    container_name: nilemix-mongo
+    restart: always
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    environment:
+      MONGO_INITDB_DATABASE: nilemix
+    command: mongod --noauth --quiet --wiredTigerCacheSizeGB 1
+
+  backend:
+    build: ./backend
+    container_name: nilemix-backend
+    restart: always
+    ports:
+      - "5000:5000"
+    environment:
+      MONGO_URI: mongodb://mongodb:27017/nilemix
+      PORT: 5000
+      JWT_SECRET: SuperLongRandomSecretKey2026_NileMix_ChangeThisInProduction_987654321
+      NODE_ENV: production
+    depends_on:
+      - mongodb
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: nilemix-frontend
+    restart: always
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+volumes:
+  mongo-data:
+    driver: local
+    name: tribate-4_mongo-data
