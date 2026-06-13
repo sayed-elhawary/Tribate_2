@@ -1,0 +1,74 @@
+[
+  {
+    "_id": "6a28207638161684508e5592",
+    "name": "بيت الوطن م / رانيا اسكندر",
+    "stationId": "6a27c893804367a6e8ecf6ab",
+    "stationName": "المشير1",
+    "address": "",
+    "gpsCoordinates": {
+      "lat": null,
+      "lng": null
+    },
+    "notes": "",
+    "isActive": true,
+    "createdBy": "6a28201f38161684508e5514",
+    "updatedBy": "69e8a53974875d363282827e",
+    "createdAt": "2026-06-09T16:17:26.400Z",
+    "updatedAt": "2026-06-09T17:18:01.847Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a2843950dcf06c675031db2",
+    "name": "احمد",
+    "stationId": "6a27c893804367a6e8ecf6ab",
+    "stationName": "المشير1",
+    "address": "",
+    "gpsCoordinates": {
+      "lat": null,
+      "lng": null
+    },
+    "notes": "",
+    "isActive": false,
+    "createdBy": "6a28201f38161684508e5514",
+    "updatedBy": "6a28201f38161684508e5514",
+    "createdAt": "2026-06-09T18:47:17.526Z",
+    "updatedAt": "2026-06-09T19:26:59.890Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a2847974d5e666302cdc7fb",
+    "name": "s",
+    "stationId": "6a27c893804367a6e8ecf6ab",
+    "stationName": "المشير1",
+    "address": "",
+    "gpsCoordinates": {
+      "lat": null,
+      "lng": null
+    },
+    "notes": "",
+    "isActive": false,
+    "createdBy": "6a28201f38161684508e5514",
+    "updatedBy": "69e8a53974875d363282827e",
+    "createdAt": "2026-06-09T19:04:23.306Z",
+    "updatedAt": "2026-06-09T19:07:40.814Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a284c69d40368a1c349bfdf",
+    "name": "sa",
+    "stationId": "6a27c893804367a6e8ecf6ab",
+    "stationName": "المشير1",
+    "address": "",
+    "gpsCoordinates": {
+      "lat": null,
+      "lng": null
+    },
+    "notes": "",
+    "isActive": false,
+    "createdBy": "6a28201f38161684508e5514",
+    "updatedBy": "6a28201f38161684508e5514",
+    "createdAt": "2026-06-09T19:24:57.412Z",
+    "updatedAt": "2026-06-09T19:26:40.432Z",
+    "__v": 0
+  }
+]

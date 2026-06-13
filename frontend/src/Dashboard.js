@@ -4,21 +4,34 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from './context/AuthContext';
 import logoImage from './logo.png';
 
+// القائمة الكاملة لجميع الخدمات مع تحديد الصلاحيات
 const allMenuItems = [
+  // ═══════════════════════════════════════════════════
+  // صفحات Admin + GPS فقط (إدارة كاملة)
+  // ═══════════════════════════════════════════════════
   { icon: '👥', title: 'بيانات الموظفين', sub: 'رفع أكسيل • بحث • حذف', route: '/client-data', accent: '#4A7C6F', light: 'rgba(74, 124, 111, 0.08)', roles: ['admin', 'gps'] },
   { icon: '🎥', title: 'بيانات الكاميرات', sub: 'المواقع • الشرايح • الروترات', route: '/camera-data', accent: '#0ea5e9', light: 'rgba(14, 165, 233, 0.08)', roles: ['admin', 'gps'] },
   { icon: '📱', title: 'شرايح المعدات', sub: 'الأجهزة • التجديد • الملاحظات', route: '/equipment-sims', accent: '#10b981', light: 'rgba(16, 185, 129, 0.08)', roles: ['admin', 'gps'] },
   { icon: '⚠️', title: 'المخالفات', sub: 'تسجيل • صور • خصومات • بيانات', route: '/violations', accent: '#ef4444', light: 'rgba(239, 68, 68, 0.08)', roles: ['admin', 'gps'] },
   { icon: '📄', title: 'محرر المستندات', sub: 'تقارير • جداول • طباعة رسمية', route: '/document-editor', accent: '#f59e0b', light: 'rgba(245, 158, 11, 0.08)', roles: ['admin', 'gps'] },
   { icon: '🛡️', title: 'بيانات موظفي الأمن', sub: 'كود • اسم • تاريخ التعيين • موقع • تليفون', route: '/security-staff', accent: '#7c3aed', light: 'rgba(124, 58, 237, 0.08)', roles: ['admin', 'gps'] },
-  { icon: '🏗️', title: 'بيانات تنفيذ المحطة', sub: 'كود الموظف • الاسم • التليفون • الموقع', route: '/station-execution', accent: '#ea580c', light: 'rgba(234, 88, 12, 0.08)', roles: ['admin', 'gps'] },
-  { icon: '🏘️', title: 'سكن الموظفين', sub: 'صاحب العقار • عقود • صور • تاريخ الانتهاء', route: '/employee-housing', accent: '#14b8a6', light: 'rgba(20, 184, 166, 0.08)', roles: ['admin', 'gps'] },
   { icon: '📍', title: 'أجهزة GPS', sub: 'إضافة أجهزة • رصيد • استخدام • محاسبة تلقائية', route: '/gps-devices', accent: '#f97316', light: 'rgba(249, 115, 22, 0.08)', roles: ['admin', 'gps'] },
   { icon: '💰', title: 'حسابات العلاقات العامة والأمن', sub: 'إضافة فواتير • تسجيل صرف • متبقي تلقائي • تقارير', route: '/pr-accounts', accent: '#ec4899', light: 'rgba(236, 72, 153, 0.08)', roles: ['admin', 'gps'] },
   { icon: '🚛', title: 'معدات الشركة', sub: 'إدارة الأسطول • رفع Excel • تواريخ الصلاحية • تقارير', route: '/company-equipment', accent: '#8b5cf6', light: 'rgba(139, 92, 246, 0.08)', roles: ['admin', 'gps'] },
   { icon: '🔧', title: 'تقرير الصيانة', sub: 'متابعة معدات الصيانة • تقارير PDF • إدارة', route: '/maintenance-report', accent: '#f97316', light: 'rgba(249, 115, 22, 0.08)', roles: ['admin', 'gps'] },
-  { icon: '🚗', title: 'متابعة سائقين الإدارة', sub: 'أسماء وأرقام المستلمين • تقارير PDF', route: '/driver-followup', accent: '#10b981', light: 'rgba(16, 185, 129, 0.08)', roles: ['admin', 'gps'] },
-  { icon: '🚚', title: 'حركة التربات', sub: 'متابعة حركة التربات • تسجيل • تقارير', route: '/trib-movement', accent: '#06b6d4', light: 'rgba(6, 182, 212, 0.08)', roles: ['admin', 'gps', 'employee'] },
+
+  // ═══════════════════════════════════════════════════
+  // صفحة تقرير الإنتاج اليومي (Admin + GPS + Station Manager فقط)
+  // ═══════════════════════════════════════════════════
+  { icon: '📊', title: 'تقرير الإنتاج اليومي', sub: 'تقرير تفصيلي بحركة التربات • إحصائيات • طباعة • تصدير', route: '/daily-production-report', accent: '#06b6d4', light: 'rgba(6, 182, 212, 0.08)', roles: ['admin', 'gps', 'station_manager'] },
+
+  // ═══════════════════════════════════════════════════
+  // صفحات متاحة للجميع (Admin, GPS, Station Manager, Employee)
+  // ═══════════════════════════════════════════════════
+  { icon: '🏗️', title: 'بيانات تنفيذ المحطة', sub: 'كود الموظف • الاسم • التليفون • الموقع', route: '/station-execution', accent: '#ea580c', light: 'rgba(234, 88, 12, 0.08)', roles: ['admin', 'gps', 'station_manager', 'employee'] },
+  { icon: '🚚', title: 'حركة التربات', sub: 'متابعة حركة التربات • تسجيل • تقارير', route: '/trib-movement', accent: '#06b6d4', light: 'rgba(6, 182, 212, 0.08)', roles: ['admin', 'gps', 'station_manager', 'employee'] },
+  { icon: '🚗', title: 'متابعة سائقين الإدارة', sub: 'أسماء وأرقام المستلمين • تقارير PDF', route: '/driver-followup', accent: '#10b981', light: 'rgba(16, 185, 129, 0.08)', roles: ['admin', 'gps', 'station_manager', 'employee'] },
+  { icon: '🏘️', title: 'سكن الموظفين', sub: 'صاحب العقار • عقود • صور • تاريخ الانتهاء', route: '/employee-housing', accent: '#14b8a6', light: 'rgba(20, 184, 166, 0.08)', roles: ['admin', 'gps', 'station_manager', 'employee'] },
 ];
 
 export default function Dashboard() {
@@ -89,12 +102,36 @@ export default function Dashboard() {
 
   const timeStr = time.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
 
+  // ✅ فلترة العناصر حسب دور المستخدم
   const filteredMenuItems = allMenuItems.filter(item => {
     const userRole = user?.role || 'user';
-    if (userRole === 'user' && !item.roles.includes('user')) return false;
-    if (userRole === 'employee' && !item.roles.includes('employee')) return false;
     return item.roles.includes(userRole);
   });
+
+  // ✅ الحصول على اسم الدور بالعربي
+  const getRoleLabel = (role) => {
+    switch (role) {
+      case 'admin': return 'مدير النظام 👑';
+      case 'gps': return 'مشرف GPS 📡';
+      case 'station_manager': return 'مدير محطة 🏢';
+      case 'employee': return 'موظف 👤';
+      default: return 'مستخدم';
+    }
+  };
+
+  // ✅ الحصول على ترحيب خاص لمدير المحطة
+  const getSpecialGreeting = (role) => {
+    if (role === 'station_manager') {
+      return '👋 مرحباً مدير المحطة، يمكنك متابعة جميع التربات الخاصة بمحطتك وعرض تقارير الإنتاج';
+    }
+    if (role === 'employee') {
+      return '👋 مرحباً، يمكنك تسجيل التربات الجديدة';
+    }
+    return 'مرحبا بك في نظام إدارة العلاقات العامة والأمن';
+  };
+
+  const userRole = user?.role || 'user';
+  const isStationManager = userRole === 'station_manager';
 
   // Calm, clean light theme - no dark mode
   const themeStyles = {
@@ -113,6 +150,8 @@ export default function Dashboard() {
     accent: '#4A7C6F',
     accentLight: 'rgba(74, 124, 111, 0.08)',
     danger: '#E53E3E',
+    stationManagerBg: '#FEF3C7',
+    stationManagerText: '#92400E',
   };
 
   return (
@@ -380,6 +419,12 @@ export default function Dashboard() {
           color: ${themeStyles.accent};
         }
 
+        /* ✅ تخصيص شارة مدير المحطة */
+        .role-badge.station-manager {
+          background: ${themeStyles.stationManagerBg};
+          color: ${themeStyles.stationManagerText};
+        }
+
         /* Navigation */
         .nav-menu {
           padding: 16px 12px;
@@ -469,6 +514,20 @@ export default function Dashboard() {
           color: ${themeStyles.text3};
           font-size: 0.85rem;
           margin-top: 6px;
+        }
+
+        /* ✅ رسالة خاصة لمدير المحطة */
+        .station-manager-note {
+          background: ${themeStyles.stationManagerBg};
+          color: ${themeStyles.stationManagerText};
+          padding: 10px 16px;
+          border-radius: 16px;
+          margin-top: 16px;
+          font-size: 0.8rem;
+          font-weight: 600;
+          display: flex;
+          align-items: center;
+          gap: 10px;
         }
 
         /* Services header */
@@ -686,9 +745,9 @@ export default function Dashboard() {
         </header>
 
         {/* Sidebar Overlay */}
-        <div 
-          className={`sidebar-overlay ${isSidebarOpen ? 'open' : ''}`} 
-          onClick={() => setIsSidebarOpen(false)} 
+        <div
+          className={`sidebar-overlay ${isSidebarOpen ? 'open' : ''}`}
+          onClick={() => setIsSidebarOpen(false)}
         />
 
         {/* Sidebar */}
@@ -703,8 +762,8 @@ export default function Dashboard() {
             <div className="user-email">
               {user?.email}
             </div>
-            <div className="role-badge">
-              {user?.role === 'admin' ? 'مدير النظام' : user?.role === 'gps' ? 'مراقب GPS' : user?.role === 'employee' ? 'موظف' : 'مستخدم'}
+            <div className={`role-badge ${isStationManager ? 'station-manager' : ''}`}>
+              {getRoleLabel(userRole)}
             </div>
           </div>
 
@@ -730,12 +789,20 @@ export default function Dashboard() {
               {greeting()} {user?.fullName?.split(' ')[0] || ''} 👋
             </div>
             <div className="welcome-sub">
-              مرحبا بك في نظام إدارة العلاقات العامة والأمن
+              {getSpecialGreeting(userRole)}
             </div>
+            {/* ✅ رسالة خاصة لمدير المحطة توضح الصلاحيات */}
+            {isStationManager && (
+              <div className="station-manager-note">
+                🏢 ملاحظة: صلاحية مدير المحطة تشمل متابعة التربات الخاصة بمحطتك وعرض تقارير الإنتاج اليومي (عرض + طباعة + فلترة + تصدير).
+              </div>
+            )}
           </div>
 
           <div className="services-header">
-            <h2 className="services-title">الخدمات المتاحة</h2>
+            <h2 className="services-title">
+              {isStationManager ? 'الخدمات المتاحة (متابعة + تقارير)' : 'الخدمات المتاحة'}
+            </h2>
             <span className="services-count">{filteredMenuItems.length} خدمة</span>
           </div>
 
@@ -744,23 +811,39 @@ export default function Dashboard() {
               <div
                 key={item.route}
                 className="service-card"
-                style={{ 
-                  '--accent': item.accent, 
+                style={{
+                  '--accent': item.accent,
                   '--light': item.light,
                   animationDelay: `${idx * 0.02}s`
                 }}
                 onClick={() => handleNavigation(item.route)}
               >
                 <div className="card-icon">{item.icon}</div>
-                <div className="card-title">{item.title}</div>
-                <div className="card-sub">{item.sub}</div>
+                <div className="card-title">
+                  {item.title}
+                  {isStationManager && item.route === '/trib-movement' && ' 🏢'}
+                  {item.route === '/daily-production-report' && ' 📊'}
+                </div>
+                <div className="card-sub">
+                  {item.sub}
+                </div>
                 <div className="card-footer">
-                  <div className="quick-btn">دخول سريع</div>
+                  <div className="quick-btn">
+                    {item.route === '/daily-production-report' ? 'عرض التقرير' : 
+                     (isStationManager && item.route === '/trib-movement' ? 'متابعة' : 'دخول سريع')}
+                  </div>
                   <div className="card-arrow">←</div>
                 </div>
               </div>
             ))}
           </div>
+
+          {/* ✅ عرض رسالة إضافية إذا كان مدير المحطة ولا توجد خدمات */}
+          {filteredMenuItems.length === 0 && (
+            <div className="station-manager-note" style={{ textAlign: 'center', justifyContent: 'center' }}>
+              ⚠️ لا توجد خدمات متاحة لحسابك حالياً. يرجى التواصل مع المسؤول.
+            </div>
+          )}
         </main>
       </div>
     </>

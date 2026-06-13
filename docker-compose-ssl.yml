@@ -1,0 +1,85 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:7
+    container_name: nilemix-mongo
+    restart: always
+    ports:
+      - "27019:27017"  # تغيير المنفذ لتجنب تعارض مع sharm
+    volumes:
+      - mongo-data-ssl:/data/db
+    environment:
+      MONGO_INITDB_DATABASE: nilemix
+    command: mongod --noauth --quiet --wiredTigerCacheSizeGB 1
+    networks:
+      - nilemix-network
+
+  backend:
+    build: ./backend
+    container_name: nilemix-backend
+    restart: always
+    ports:
+      - "5002:5001"  # تغيير المنفذ لتجنب تعارض
+    environment:
+      MONGO_URI: mongodb://mongodb:27017/nilemix
+      PORT: 5001
+      JWT_SECRET: SuperLongRandomSecretKey2026_NileMix_ChangeThisInProduction_987654321
+      NODE_ENV: production
+      SERVER_URL: https://nilemix.duckdns.org
+      FRONTEND_URL: https://nilemix.duckdns.org
+    depends_on:
+      - mongodb
+    networks:
+      - nilemix-network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: nilemix-frontend
+    restart: always
+    ports:
+      - "3002:80"  # تغيير المنفذ لتجنب تعارض
+    depends_on:
+      - backend
+    networks:
+      - nilemix-network
+    volumes:
+      - ./certbot/www:/var/www/certbot  # للمصادقة
+
+  certbot:
+    image: certbot/certbot:latest
+    container_name: nilemix-certbot
+    volumes:
+      - ./certbot/www:/var/www/certbot
+      - ./certbot/conf:/etc/letsencrypt
+    entrypoint: "/bin/sh -c 'trap exit TERM; while :; do certbot renew; sleep 12h & wait $${!}; done;'"
+    networks:
+      - nilemix-network
+
+  nginx-ssl:
+    image: nginx:alpine
+    container_name: nilemix-nginx-ssl
+    restart: always
+    ports:
+      - "8080:80"      # ⚠️ هذا سيتعارض مع sharm!
+      - "8443:443"    # ⚠️ وهذا أيضاً!
+    volumes:
+      - ./frontend/build:/usr/share/nginx/html:ro
+      - ./certbot/conf:/etc/letsencrypt:ro
+      - ./certbot/www:/var/www/certbot:ro
+      - ./frontend/nginx-ssl.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - backend
+      - frontend
+    networks:
+      - nilemix-network
+
+networks:
+  nilemix-network:
+    driver: bridge
+
+volumes:
+  mongo-data-ssl:
+    driver: local

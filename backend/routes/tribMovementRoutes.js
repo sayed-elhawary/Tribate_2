@@ -11,17 +11,14 @@ const TribEmployee = require('../models/TribEmployee');
 const Trip = require('../models/Trip');
 const User = require('../models/User');
 const Notification = require('../models/Notification');
+const PourLocation = require('../models/PourLocation');
+const imageHelper = require('../utils/imageHelper');
 
 // ==================== HELPER FUNCTIONS ====================
 
-// دالة للحصول على الوقت المحلي لمصر (UTC+2)
 const getEgyptTime = () => {
-  const now = new Date();
-  const egyptTime = new Date(now.getTime() + (2 * 60 * 60 * 1000));
-  return egyptTime;
+  return new Date(); // نخزن الوقت بدون إضافة، ونعتمد على timeZone في العرض
 };
-
-// دالة لتنسيق الوقت المصري
 const formatEgyptTime = (date) => {
   if (!date) return 'غير محدد';
   return new Date(date).toLocaleString('ar-EG', {
@@ -36,7 +33,6 @@ const formatEgyptTime = (date) => {
   });
 };
 
-// دالة لضبط الوقت عند الحفظ
 const setEgyptTimeForSave = (doc) => {
   const egyptTime = getEgyptTime();
   doc.createdAt = egyptTime;
@@ -44,14 +40,12 @@ const setEgyptTimeForSave = (doc) => {
   return doc;
 };
 
-// ✅ دالة للحصول على النص العربي لدور المراجع
 const getRoleLabel = (role) => {
   if (role === 'admin') return 'مدير';
   if (role === 'gps') return 'مشرف GPS';
   return role || '';
 };
 
-// دالة إنشاء إشعار جديد
 const createNotification = async (trip, type, reviewer = null, notes = '') => {
   try {
     let title = '';
@@ -60,21 +54,30 @@ const createNotification = async (trip, type, reviewer = null, notes = '') => {
 
     if (type === 'new_trip') {
       title = '📦 تربة جديدة مسجلة';
-      message = `تم تسجيل تربة جديدة من ${trip.stationName || 'محطة غير محددة'} بكمية ${trip.loadMeters} م³ إلى موقع ${trip.pourLocation}`;
-      // إرسال إشعار لجميع مشرفي GPS والأدمن
+      message = `تم تسجيل تربة جديدة من ${trip.stationName || 'محطة غير محددة'} بكمية ${trip.loadMeters} م³ إلى موقع ${trip.pourLocation} - رقم البون: ${trip.voucherNumber || 'غير محدد'}`;
       const gpsAdmins = await User.find({ role: { $in: ['gps', 'admin'] }, isActive: true }).select('_id');
       recipients = gpsAdmins.map(u => u._id);
     } else if (type === 'trip_reviewed') {
       title = '✅ تمت مراجعة التربة';
-      message = `تمت مراجعة التربة رقم ${trip.tripNumber || trip._id.toString().slice(-6)} بواسطة ${reviewer?.name || 'المشرف'}${notes ? ` مع ملاحظات: ${notes}` : ''}`;
-      // إرسال إشعار للموظف الذي سجل التربة
+      message = `تمت مراجعة التربة رقم ${trip.tripNumber || trip._id.toString().slice(-6)} بواسطة ${reviewer?.name || 'المشرف'} - رقم البون: ${trip.voucherNumber || 'غير محدد'}${notes ? ` مع ملاحظات: ${notes}` : ''}`;
       if (trip.createdBy) {
         recipients = [trip.createdBy];
       }
     } else if (type === 'trip_deleted') {
       title = '🗑️ تم حذف تربة';
-      message = `تم حذف التربة رقم ${trip.tripNumber || trip._id.toString().slice(-6)} بواسطة ${reviewer?.name || 'المشرف'}`;
-      // إرسال إشعار للموظف الذي سجل التربة
+      message = `تم حذف التربة رقم ${trip.tripNumber || trip._id.toString().slice(-6)} بواسطة ${reviewer?.name || 'المشرف'} - رقم البون: ${trip.voucherNumber || 'غير محدد'}`;
+      if (trip.createdBy) {
+        recipients = [trip.createdBy];
+      }
+    } else if (type === 'trip_cancelled') {
+      title = '❌ تم إلغاء تربة';
+      message = `تم إلغاء التربة رقم ${trip.tripNumber || trip._id.toString().slice(-6)} بواسطة ${reviewer?.name || 'المشرف'} - رقم البون: ${trip.voucherNumber || 'غير محدد'}${notes ? ` سبب: ${notes}` : ''}`;
+      if (trip.createdBy) {
+        recipients = [trip.createdBy];
+      }
+    } else if (type === 'trip_restored') {
+      title = '↩️ تم استعادة تربة';
+      message = `تم استعادة التربة رقم ${trip.tripNumber || trip._id.toString().slice(-6)} بواسطة ${reviewer?.name || 'المشرف'} - رقم البون: ${trip.voucherNumber || 'غير محدد'}`;
       if (trip.createdBy) {
         recipients = [trip.createdBy];
       }
@@ -106,10 +109,9 @@ const createNotification = async (trip, type, reviewer = null, notes = '') => {
 
 // ==================== STATIONS ROUTES ====================
 
-// GET /stations - جلب المحطات
 router.get('/stations', async (req, res) => {
   try {
-    console.log('📡 GET /stations - User:', req.user?.email);
+    console.log('📡 GET /stations - User:', req.user?.email, 'Role:', req.user?.role);
 
     let stations;
     if (req.user && req.user.role === 'employee' && req.user.stationId) {
@@ -132,12 +134,8 @@ router.get('/stations', async (req, res) => {
   }
 });
 
-// POST /stations - إضافة محطة جديدة
 router.post('/stations', async (req, res) => {
   try {
-    console.log('📡 POST /stations - User:', req.user?.email);
-    console.log('📦 Body:', req.body);
-
     const { name, code, address, phone, notes } = req.body;
 
     if (!name || name.trim() === '') {
@@ -159,17 +157,14 @@ router.post('/stations', async (req, res) => {
     });
 
     setEgyptTimeForSave(station);
-
     const saved = await station.save();
-    console.log('✅ Station created at Egypt time:', saved.createdAt);
-    res.status(201).json({ success: true, data: saved, message: 'تم إضافة المحطة بنجاح', time: formatEgyptTime(saved.createdAt) });
+    res.status(201).json({ success: true, data: saved, message: 'تم إضافة المحطة بنجاح' });
   } catch (err) {
     console.error('Error in POST /stations:', err);
     res.status(400).json({ success: false, message: err.message });
   }
 });
 
-// PUT /stations/:id - تعديل محطة
 router.put('/stations/:id', async (req, res) => {
   try {
     const { id } = req.params;
@@ -199,7 +194,6 @@ router.put('/stations/:id', async (req, res) => {
     if (isActive !== undefined) station.isActive = isActive;
 
     station.updatedAt = getEgyptTime();
-
     await station.save();
     res.json({ success: true, data: station, message: 'تم تحديث المحطة بنجاح' });
   } catch (err) {
@@ -208,7 +202,6 @@ router.put('/stations/:id', async (req, res) => {
   }
 });
 
-// DELETE /stations/:id - حذف محطة
 router.delete('/stations/:id', async (req, res) => {
   try {
     const stationId = req.params.id;
@@ -222,27 +215,13 @@ router.delete('/stations/:id', async (req, res) => {
       return res.status(404).json({ success: false, message: 'المحطة غير موجودة' });
     }
 
-    // حذف جميع البيانات المرتبطة بالمحطة
-    const deletedMixers = await Mixer.deleteMany({ stationId });
-    const deletedEmployees = await TribEmployee.deleteMany({ stationId });
-    const deletedTrips = await Trip.deleteMany({ stationId });
+    await Mixer.deleteMany({ stationId });
+    await TribEmployee.deleteMany({ stationId });
+    await Trip.deleteMany({ stationId });
     await User.updateMany({ stationId }, { $set: { stationId: null } });
     await Station.findByIdAndDelete(stationId);
 
-    console.log(`✅ Station deleted: ${station.name}`);
-    console.log(` - Deleted ${deletedMixers.deletedCount} mixers`);
-    console.log(` - Deleted ${deletedEmployees.deletedCount} employees`);
-    console.log(` - Deleted ${deletedTrips.deletedCount} trips`);
-
-    res.json({
-      success: true,
-      message: 'تم حذف المحطة وجميع البيانات المرتبطة بها بنجاح',
-      deletedCount: {
-        mixers: deletedMixers.deletedCount,
-        employees: deletedEmployees.deletedCount,
-        trips: deletedTrips.deletedCount
-      }
-    });
+    res.json({ success: true, message: 'تم حذف المحطة وجميع البيانات المرتبطة بها بنجاح' });
   } catch (err) {
     console.error('Error in DELETE /stations/:id:', err);
     res.status(500).json({ success: false, message: err.message });
@@ -251,11 +230,10 @@ router.delete('/stations/:id', async (req, res) => {
 
 // ==================== MIXERS ROUTES ====================
 
-// GET /mixers - جلب الخلاطات
 router.get('/mixers', async (req, res) => {
   try {
     let query = {};
-    if (req.user && req.user.role === 'employee' && req.user.stationId) {
+    if (req.user && (req.user.role === 'employee' || req.user.role === 'station_manager') && req.user.stationId) {
       query.stationId = req.user.stationId;
     }
     if (req.query.stationId && mongoose.Types.ObjectId.isValid(req.query.stationId)) {
@@ -283,7 +261,6 @@ router.get('/mixers', async (req, res) => {
   }
 });
 
-// POST /mixers - إضافة خلاطة جديدة
 router.post('/mixers', async (req, res) => {
   try {
     const { code, name, stationId, type, capacity } = req.body;
@@ -313,7 +290,6 @@ router.post('/mixers', async (req, res) => {
     });
 
     setEgyptTimeForSave(mixer);
-
     const saved = await mixer.save();
     res.status(201).json({ success: true, data: saved, message: 'تم تكويد الخلاطة بنجاح' });
   } catch (err) {
@@ -322,7 +298,6 @@ router.post('/mixers', async (req, res) => {
   }
 });
 
-// PUT /mixers/:id - تعديل خلاطة
 router.put('/mixers/:id', async (req, res) => {
   try {
     const { id } = req.params;
@@ -337,7 +312,6 @@ router.put('/mixers/:id', async (req, res) => {
       return res.status(404).json({ success: false, message: 'الخلاطة غير موجودة' });
     }
 
-    // التحقق من عدم تكرار الكود مع خلاطة أخرى
     if (code && code.trim().toUpperCase() !== mixer.code) {
       const existing = await Mixer.findOne({ code: code.trim().toUpperCase() });
       if (existing && existing._id.toString() !== id) {
@@ -351,11 +325,7 @@ router.put('/mixers/:id', async (req, res) => {
     if (capacity !== undefined) mixer.capacity = capacity ? parseFloat(capacity) : 0;
     if (isActive !== undefined) mixer.isActive = isActive;
 
-    // تحديث المحطة واسمها إذا تغيرت
     if (stationId && stationId !== String(mixer.stationId)) {
-      if (!mongoose.Types.ObjectId.isValid(stationId)) {
-        return res.status(400).json({ success: false, message: 'معرف المحطة غير صالح' });
-      }
       const station = await Station.findById(stationId);
       if (!station) {
         return res.status(404).json({ success: false, message: 'المحطة غير موجودة' });
@@ -367,28 +337,13 @@ router.put('/mixers/:id', async (req, res) => {
     mixer.updatedAt = getEgyptTime();
     await mixer.save();
 
-    res.json({
-      success: true,
-      data: {
-        _id: mixer._id,
-        code: mixer.code,
-        name: mixer.name,
-        stationId: mixer.stationId,
-        stationName: mixer.stationName,
-        type: mixer.type,
-        capacity: mixer.capacity,
-        isActive: mixer.isActive,
-        updatedAt: mixer.updatedAt
-      },
-      message: 'تم تعديل الخلاطة بنجاح'
-    });
+    res.json({ success: true, data: mixer, message: 'تم تعديل الخلاطة بنجاح' });
   } catch (err) {
     console.error('Error in PUT /mixers/:id:', err);
     res.status(500).json({ success: false, message: err.message });
   }
 });
 
-// DELETE /mixers/:id - حذف خلاطة
 router.delete('/mixers/:id', async (req, res) => {
   try {
     const { id } = req.params;
@@ -397,16 +352,12 @@ router.delete('/mixers/:id', async (req, res) => {
       return res.status(400).json({ success: false, message: 'معرف الخلاطة غير صالح' });
     }
 
-    // ✅ bypass Mongoose middleware كلياً
-    const result = await Mixer.collection.deleteOne({
-      _id: new mongoose.Types.ObjectId(id)
-    });
+    const result = await Mixer.collection.deleteOne({ _id: new mongoose.Types.ObjectId(id) });
 
     if (result.deletedCount === 0) {
       return res.status(404).json({ success: false, message: 'الخلاطة غير موجودة' });
     }
 
-    console.log(`✅ Mixer deleted: ${id}`);
     res.json({ success: true, message: 'تم حذف الخلاطة بنجاح' });
   } catch (err) {
     console.error('Error in DELETE /mixers/:id:', err);
@@ -416,10 +367,9 @@ router.delete('/mixers/:id', async (req, res) => {
 
 // ==================== EMPLOYEES ROUTES ====================
 
-// GET /employees - جلب الموظفين
 router.get('/employees', async (req, res) => {
   try {
-    let query = { role: 'employee' };
+    let query = {};
     if (req.query.stationId && mongoose.Types.ObjectId.isValid(req.query.stationId)) {
       query.stationId = req.query.stationId;
     }
@@ -438,8 +388,7 @@ router.get('/employees', async (req, res) => {
       stationName: emp.stationId?.name || 'غير محدد',
       role: emp.role,
       isActive: emp.isActive !== false,
-      createdAt: emp.createdAt,
-      createdAtFormatted: emp.createdAt ? formatEgyptTime(emp.createdAt) : null
+      createdAt: emp.createdAt
     }));
 
     res.json({ success: true, data: formattedEmployees });
@@ -449,7 +398,6 @@ router.get('/employees', async (req, res) => {
   }
 });
 
-// POST /employees - إضافة موظف جديد
 router.post('/employees', async (req, res) => {
   try {
     const { email, name, password, stationId, role, code } = req.body;
@@ -475,7 +423,6 @@ router.post('/employees', async (req, res) => {
     });
 
     setEgyptTimeForSave(newUser);
-
     const saved = await newUser.save();
     const userWithoutPassword = saved.toObject();
     delete userWithoutPassword.password;
@@ -487,7 +434,6 @@ router.post('/employees', async (req, res) => {
   }
 });
 
-// PUT /employees/:id - تعديل موظف
 router.put('/employees/:id', async (req, res) => {
   try {
     const { id } = req.params;
@@ -525,7 +471,6 @@ router.put('/employees/:id', async (req, res) => {
   }
 });
 
-// DELETE /employees/:id - حذف موظف
 router.delete('/employees/:id', async (req, res) => {
   try {
     const { id } = req.params;
@@ -552,20 +497,11 @@ router.delete('/employees/:id', async (req, res) => {
 });
 
 // ==================== TRIPS ROUTES ====================
-// ⚠️ تنبيه مهم جداً: ترتيب الـ routes مهم جداً في Express
-// الـ routes الثابتة (pending, statistics) لازم تيجي قبل (:id)
-// لأن Express بياخد "pending" و"statistics" كـ :id لو اتأخروا
 
-// GET /trips/pending - جلب التربات التي تحتاج مراجعة
-// ⚠️ لازم يكون قبل GET /trips/:id
 router.get('/trips/pending', async (req, res) => {
   try {
-    // التحقق من صلاحيات المستخدم
     if (!req.user || (req.user.role !== 'gps' && req.user.role !== 'admin')) {
-      return res.status(403).json({
-        success: false,
-        message: 'غير مصرح لك بهذه العملية'
-      });
+      return res.status(403).json({ success: false, message: 'غير مصرح لك بهذه العملية' });
     }
 
     let query = { status: 'pending' };
@@ -576,6 +512,7 @@ router.get('/trips/pending', async (req, res) => {
     const pendingTrips = await Trip.find(query)
       .populate('stationId', 'name')
       .populate('createdBy', 'name email')
+      .populate('pourLocationId', 'name address')
       .sort({ createdAt: -1 });
 
     const formattedTrips = pendingTrips.map(trip => ({
@@ -590,6 +527,7 @@ router.get('/trips/pending', async (req, res) => {
       driverCode: trip.driverCode || '',
       driverName: trip.driverName || '',
       loadMeters: trip.loadMeters,
+      voucherNumber: trip.voucherNumber || '',
       pourLocation: trip.pourLocation,
       notes: trip.notes,
       imageData: trip.imageData,
@@ -605,17 +543,14 @@ router.get('/trips/pending', async (req, res) => {
   }
 });
 
-// GET /trips/statistics - إحصائيات التربات
-// ⚠️ لازم يكون قبل GET /trips/:id
 router.get('/trips/statistics', async (req, res) => {
   try {
     let query = {};
 
-    if (req.user && req.user.role === 'employee' && req.user.stationId) {
+    if (req.user && (req.user.role === 'employee' || req.user.role === 'station_manager') && req.user.stationId) {
       query.stationId = req.user.stationId;
     }
 
-    // فلترة حسب التاريخ إذا تم إرسالها
     if (req.query.startDate) {
       query.createdAt = { $gte: new Date(req.query.startDate) };
     }
@@ -654,31 +589,98 @@ router.get('/trips/statistics', async (req, res) => {
   }
 });
 
-// GET /trips - جلب التربات (مع الصور وحقول السائق والمراجعة)
+// GET /trips - مع دعم فلتر موقع الصبة والتربات الملغية
+// backend/routes/tribMovementRoutes.js
+// استبدل دالة GET /trips بالكامل بهذه الدالة
+
 router.get('/trips', async (req, res) => {
   try {
     let query = {};
-    if (req.user && req.user.role === 'employee' && req.user.stationId) {
+
+    // الموظف العادي ومدير المحطة يرون فقط تربات محطتهم
+    if (req.user && (req.user.role === 'employee' || req.user.role === 'station_manager') && req.user.stationId) {
       query.stationId = req.user.stationId;
     }
+    
+    // فلتر المحطة
     if (req.query.stationId && mongoose.Types.ObjectId.isValid(req.query.stationId)) {
       query.stationId = req.query.stationId;
     }
-
-    // فلترة حسب الحالة إذا تم طلبها
+    
+    // فلتر الحالة
     if (req.query.status && ['pending', 'reviewed'].includes(req.query.status)) {
       query.status = req.query.status;
     }
+    
+    // ✅ فلتر تاريخ البداية (الأهم)
+    if (req.query.startDate) {
+      const startDate = new Date(req.query.startDate);
+      query.createdAt = { $gte: startDate };
+    }
+    
+    // ✅ فلتر تاريخ النهاية (الأهم)
+    if (req.query.endDate) {
+      const endDate = new Date(req.query.endDate);
+      query.createdAt = { ...query.createdAt, $lte: endDate };
+    }
+    
+    // فلتر بموقع الصبة
+    if (req.query.pourLocationId && mongoose.Types.ObjectId.isValid(req.query.pourLocationId)) {
+      query.pourLocationId = req.query.pourLocationId;
+    }
+    
+    // فلتر برقم البون (بحث جزئي)
+    if (req.query.voucherNumber && req.query.voucherNumber.trim()) {
+      query.voucherNumber = { $regex: req.query.voucherNumber.trim(), $options: 'i' };
+    }
+    
+    // ✅ فلتر بكود السائق (بحث جزئي) - محسّن
+    if (req.query.driverCode && req.query.driverCode.trim()) {
+      const searchTerm = req.query.driverCode.trim();
+      query.$or = [
+        { driverCode: { $regex: searchTerm, $options: 'i' } },
+        { driverName: { $regex: searchTerm, $options: 'i' } }
+      ];
+    }
+    
+    // فلتر بكود العربية (بحث جزئي)
+    if (req.query.mixerCode && req.query.mixerCode.trim()) {
+      const searchTerm = req.query.mixerCode.trim();
+      if (!query.$or) query.$or = [];
+      query.$or.push(
+        { truckCode: { $regex: searchTerm, $options: 'i' } }
+      );
+      const mixerIds = await Mixer.find({ code: { $regex: searchTerm, $options: 'i' } }).distinct('_id');
+      if (mixerIds.length) {
+        query.$or.push({ mixerId: { $in: mixerIds } });
+      }
+    }
 
+    // فلتر بالتربات الملغية
+    if (req.query.showCancelled === 'true') {
+      // لا نضيف فلتر isCancelled - نظهر الكل
+    } else if (req.query.showCancelled === 'only') {
+      query.isCancelled = true;
+    } else {
+      query.isCancelled = false; // الوضع الافتراضي: لا نظهر الملغيات
+    }
+
+    console.log('📡 Executing query with filters:', JSON.stringify(query, null, 2));
+
+    // ✅ إزالة .limit(100) لجلب كل البيانات في الفترة الزمنية
     const trips = await Trip.find(query)
       .populate('stationId', 'name')
       .populate('reviewedBy', 'name email role')
       .populate('createdBy', 'name email')
-      .sort({ createdAt: -1 })
-      .limit(100);
+      .populate('pourLocationId', 'name address')
+      .sort({ createdAt: -1 });
+      // .limit(100); <-- تم إزالة هذا السطر بالكامل
+
+    console.log(`✅ Found ${trips.length} trips matching the query`);
 
     const formattedTrips = trips.map(trip => ({
       _id: trip._id,
+      tripNumber: trip.tripNumber,
       stationId: trip.stationId?._id || trip.stationId,
       stationName: trip.stationId?.name || 'غير محدد',
       truckCode: trip.truckCode,
@@ -689,17 +691,22 @@ router.get('/trips', async (req, res) => {
       driverCode: trip.driverCode || '',
       driverName: trip.driverName || '',
       loadMeters: trip.loadMeters,
+      voucherNumber: trip.voucherNumber || '',
+      pourLocationId: trip.pourLocationId,
       pourLocation: trip.pourLocation,
+      pourLocationDetail: trip.pourLocationDetail || '',
       notes: trip.notes,
       status: trip.status || 'pending',
-      imageUrl: trip.imageUrl,
+      isCancelled: trip.isCancelled || false,
+      cancelledBy: trip.cancelledBy,
+      cancelledAt: trip.cancelledAt,
+      cancelReason: trip.cancelReason || '',
+      imageUrl: trip.imagePath || trip.imageUrl || trip.imageData,
+      imagePath: trip.imagePath,
       imageData: trip.imageData,
       reviewedBy: trip.reviewedBy,
-      // ✅ الأولوية: الحقل المحفوظ في DB أولاً، ثم الـ populate كـ fallback
       reviewedByName: trip.reviewedByName || trip.reviewedBy?.name || '',
-      // ✅ دور المراجع - من الحقل المحفوظ أو من الـ populate
       reviewedByRole: trip.reviewedByRole || trip.reviewedBy?.role || '',
-      // ✅ نص دور المراجع بالعربي للعرض
       reviewedByRoleLabel: getRoleLabel(trip.reviewedByRole || trip.reviewedBy?.role || ''),
       reviewedAt: trip.reviewedAt,
       reviewNotes: trip.reviewNotes,
@@ -710,16 +717,13 @@ router.get('/trips', async (req, res) => {
       updatedAt: trip.updatedAt,
       updatedAtFormatted: trip.updatedAt ? formatEgyptTime(trip.updatedAt) : null
     }));
-
+    
     res.json({ success: true, data: formattedTrips, count: formattedTrips.length });
   } catch (err) {
     console.error('Error in GET /trips:', err);
     res.status(500).json({ success: false, message: err.message });
   }
 });
-
-// GET /trips/:id - جلب تربة محددة
-// ⚠️ لازم يكون بعد /trips/pending و /trips/statistics
 router.get('/trips/:id', async (req, res) => {
   try {
     const { id } = req.params;
@@ -731,7 +735,8 @@ router.get('/trips/:id', async (req, res) => {
     const trip = await Trip.findById(id)
       .populate('stationId', 'name')
       .populate('reviewedBy', 'name email role')
-      .populate('createdBy', 'name email');
+      .populate('createdBy', 'name email')
+      .populate('pourLocationId', 'name address');
 
     if (!trip) {
       return res.status(404).json({ success: false, message: 'التربة غير موجودة' });
@@ -739,6 +744,7 @@ router.get('/trips/:id', async (req, res) => {
 
     const formattedTrip = {
       _id: trip._id,
+      tripNumber: trip.tripNumber,
       stationId: trip.stationId?._id || trip.stationId,
       stationName: trip.stationId?.name || 'غير محدد',
       truckCode: trip.truckCode,
@@ -749,9 +755,13 @@ router.get('/trips/:id', async (req, res) => {
       driverCode: trip.driverCode || '',
       driverName: trip.driverName || '',
       loadMeters: trip.loadMeters,
+      voucherNumber: trip.voucherNumber || '',
+      pourLocationId: trip.pourLocationId,
       pourLocation: trip.pourLocation,
+      pourLocationDetail: trip.pourLocationDetail || '',
       notes: trip.notes,
       status: trip.status || 'pending',
+      isCancelled: trip.isCancelled || false,
       imageUrl: trip.imageUrl,
       imageData: trip.imageData,
       reviewedBy: trip.reviewedBy,
@@ -773,7 +783,9 @@ router.get('/trips/:id', async (req, res) => {
   }
 });
 
-// POST /trips - تسجيل تربة جديدة (مع دعم الصور وحقول السائق)
+// POST /trips - تسجيل تربة جديدة
+// POST /trips - تسجيل تربة جديدة مع إنشاء خلاطة تلقائياً إذا لم تكن موجودة
+// POST /trips - تسجيل تربة جديدة مع حفظ الصورة في ملف
 router.post('/trips', async (req, res) => {
   try {
     let {
@@ -784,14 +796,18 @@ router.post('/trips', async (req, res) => {
       driverCode,
       driverName,
       loadMeters,
+      pourLocationId,
       pourLocation,
+      pourLocationDetail,
+      voucherNumber,
       notes,
       imageData
     } = req.body;
 
-    console.log('📝 Registering trip with mixerId:', mixerId);
-    console.log('🚛 Driver code:', driverCode);
-    console.log('📸 Image received:', imageData ? 'Yes (length: ' + imageData.length + ')' : 'No');
+    console.log('📝 Registering trip - Station:', stationId, 'Mixer:', mixerId);
+    console.log('📍 Pour location ID:', pourLocationId);
+    console.log('📄 Voucher number:', voucherNumber);
+    console.log('🖼️ Has image:', !!imageData);
 
     if (req.user && req.user.role === 'employee') {
       stationId = req.user.stationId;
@@ -806,15 +822,50 @@ router.post('/trips', async (req, res) => {
       return res.status(404).json({ success: false, message: 'المحطة غير موجودة' });
     }
 
-    // إذا تم إرسال mixerId، جلب بيانات الخلاطة
     let finalTruckCode = truckCode;
     let mixerName = '';
-    if (mixerId) {
-      const mixer = await Mixer.findById(mixerId);
+    let finalMixerId = mixerId;
+
+    // معالجة الخلاطة: البحث أو الإنشاء التلقائي
+    if (finalMixerId) {
+      const mixer = await Mixer.findById(finalMixerId);
       if (mixer) {
         finalTruckCode = mixer.code;
-        mixerName = mixer.name;
-        console.log('✅ Mixer found:', mixer.code, '-', mixer.name);
+        mixerName = mixer.name || '';
+        console.log(`✅ Mixer found by ID: ${finalTruckCode} (${mixerName})`);
+      } else {
+        finalTruckCode = truckCode;
+        mixerName = truckCode || '';
+        finalMixerId = null;
+        console.log(`⚠️ Mixer not found by ID, using truckCode: ${finalTruckCode}`);
+      }
+    } else if (finalTruckCode && finalTruckCode.trim()) {
+      const existingMixer = await Mixer.findOne({
+        code: finalTruckCode.trim().toUpperCase()
+      });
+
+      if (existingMixer) {
+        finalMixerId = existingMixer._id;
+        mixerName = existingMixer.name || '';
+        console.log(`✅ Found existing mixer by code: ${finalTruckCode} (${mixerName})`);
+      } else {
+        console.log(`🆕 Creating new mixer automatically: ${finalTruckCode}`);
+
+        const newMixer = new Mixer({
+          code: finalTruckCode.trim().toUpperCase(),
+          name: finalTruckCode.trim().toUpperCase(),
+          stationId: stationId,
+          stationName: station.name,
+          type: 'mobile',
+          capacity: 0,
+          isActive: true,
+          createdBy: req.user?._id
+        });
+
+        const savedMixer = await newMixer.save();
+        finalMixerId = savedMixer._id;
+        mixerName = savedMixer.name || '';
+        console.log(`✅ New mixer created: ${finalTruckCode} (ID: ${finalMixerId})`);
       }
     }
 
@@ -824,11 +875,40 @@ router.post('/trips', async (req, res) => {
     if (!loadMeters || loadMeters <= 0) {
       return res.status(400).json({ success: false, message: 'كمية الحمولة يجب أن تكون أكبر من 0' });
     }
-    if (!pourLocation) {
+    if (!voucherNumber || voucherNumber.trim() === '') {
+      return res.status(400).json({ success: false, message: 'رقم البون مطلوب' });
+    }
+
+    // التحقق من عدم تكرار رقم البون في نفس المحطة
+    const existingTripWithSameVoucherInStation = await Trip.findOne({
+      stationId: stationId,
+      voucherNumber: voucherNumber.trim().toUpperCase()
+    });
+
+    if (existingTripWithSameVoucherInStation) {
+      return res.status(409).json({
+        success: false,
+        message: `⚠️ رقم البون "${voucherNumber}" موجود مسبقاً في محطة "${station.name}". لا يمكن إدخال نفس رقم البون مرتين في نفس المحطة.`
+      });
+    }
+
+    let finalPourLocation = pourLocation;
+    let finalPourLocationId = pourLocationId || null;
+
+    if (pourLocationId && mongoose.Types.ObjectId.isValid(pourLocationId)) {
+      const savedLocation = await PourLocation.findById(pourLocationId);
+      if (savedLocation && savedLocation.isActive) {
+        finalPourLocation = savedLocation.name;
+        finalPourLocationId = savedLocation._id;
+      } else {
+        return res.status(400).json({ success: false, message: 'موقع الصبة المحدد غير موجود أو غير نشط' });
+      }
+    }
+
+    if (!finalPourLocation || finalPourLocation.trim() === '') {
       return res.status(400).json({ success: false, message: 'موقع الصبة مطلوب' });
     }
 
-    // جلب اسم الموظف المسجل
     let employeeName = '';
     const employee = await User.findOne({ $or: [{ email: employeeCode }, { code: employeeCode }] });
     if (employee) {
@@ -836,38 +916,53 @@ router.post('/trips', async (req, res) => {
     }
 
     const egyptTime = getEgyptTime();
-
-    // توليد رقم تربة فريد
     const tripNumber = `TRB-${Date.now().toString().slice(-8)}`;
+    const tempId = new mongoose.Types.ObjectId();
+    
+    // ✅ حفظ الصورة في ملف إذا وجدت وليست base64 قديمة
+    let savedImagePath = null;
+    if (imageData && typeof imageData === 'string' && imageData.startsWith('data:image')) {
+      try {
+        savedImagePath = await imageHelper.saveImageToFile(
+          imageData, 
+          tempId.toString(), 
+          voucherNumber.trim().toUpperCase()
+        );
+        console.log('✅ Image saved to file:', savedImagePath);
+      } catch (err) {
+        console.error('Error saving image to file:', err);
+      }
+    }
 
     const trip = new Trip({
+      _id: tempId,
       tripNumber,
       stationId,
       stationName: station.name,
-      mixerId: mixerId || null,
+      mixerId: finalMixerId,
       truckCode: finalTruckCode.trim().toUpperCase(),
-      mixerName,
+      mixerName: mixerName,
       employeeCode,
       employeeName,
       driverCode: driverCode?.trim() || '',
       driverName: driverName?.trim() || driverCode?.trim() || '',
       loadMeters: parseFloat(loadMeters),
-      pourLocation: pourLocation.trim(),
+      voucherNumber: voucherNumber.trim().toUpperCase(),
+      pourLocationId: finalPourLocationId,
+      pourLocation: finalPourLocation.trim(),
+      pourLocationDetail: pourLocationDetail?.trim() || '',
       notes: notes?.trim(),
-      imageData: imageData || null,
+      imagePath: savedImagePath,        // المسار الجديد
+      imageData: savedImagePath ? null : (imageData || null), // فقط لو فشل الحفظ
       status: 'pending',
+      isCancelled: false,
       createdBy: req.user?._id,
       createdAt: egyptTime,
       updatedAt: egyptTime
     });
 
     const saved = await trip.save();
-
-    // إنشاء إشعار للمشرفين (GPS و Admin)
     await createNotification(saved, 'new_trip');
-
-    console.log('✅ Trip saved successfully:', saved.tripNumber);
-    console.log('✅ Trip status:', saved.status);
 
     res.status(201).json({
       success: true,
@@ -877,14 +972,20 @@ router.post('/trips', async (req, res) => {
         stationId: saved.stationId,
         stationName: saved.stationName,
         truckCode: saved.truckCode,
+        mixerId: saved.mixerId,
         mixerName: saved.mixerName,
         employeeCode: saved.employeeCode,
         employeeName: saved.employeeName,
         driverCode: saved.driverCode,
         driverName: saved.driverName,
         loadMeters: saved.loadMeters,
+        voucherNumber: saved.voucherNumber,
+        pourLocationId: saved.pourLocationId,
         pourLocation: saved.pourLocation,
+        pourLocationDetail: saved.pourLocationDetail,
+        imagePath: saved.imagePath,
         imageData: saved.imageData,
+        imageUrl: saved.imagePath || saved.imageData,  // للتوافق مع frontend
         status: saved.status,
         createdAt: saved.createdAt,
         createdAtFormatted: formatEgyptTime(saved.createdAt)
@@ -897,18 +998,14 @@ router.post('/trips', async (req, res) => {
   }
 });
 
-// PUT /trips/:id/review - مراجعة تربة
+
 router.put('/trips/:id/review', async (req, res) => {
   try {
     const { id } = req.params;
     const { notes } = req.body;
 
-    // التحقق من صلاحيات المستخدم (يجب أن يكون GPS أو Admin)
     if (!req.user || (req.user.role !== 'gps' && req.user.role !== 'admin')) {
-      return res.status(403).json({
-        success: false,
-        message: 'غير مصرح لك بهذه العملية. فقط مشرف GPS أو المدير يمكنه مراجعة التربات'
-      });
+      return res.status(403).json({ success: false, message: 'غير مصرح لك بهذه العملية' });
     }
 
     if (!mongoose.Types.ObjectId.isValid(id)) {
@@ -920,39 +1017,29 @@ router.put('/trips/:id/review', async (req, res) => {
       return res.status(404).json({ success: false, message: 'التربة غير موجودة' });
     }
 
-    // التحقق من أن التربة لم تتم مراجعتها من قبل
     if (trip.status === 'reviewed') {
       return res.status(400).json({ success: false, message: 'هذه التربة تمت مراجعتها بالفعل' });
     }
 
     const egyptTime = getEgyptTime();
-
-    // ✅ اسم المراجع ودوره - محفوظين مباشرة في الـ document
     const reviewerName = req.user.name || req.user.email || '';
     const reviewerRole = req.user.role || '';
 
-    // ✅ تحديث حالة التربة مع حفظ اسم المراجع ودوره في DB مباشرة
     trip.status = 'reviewed';
     trip.reviewedBy = req.user._id;
-    trip.reviewedByName = reviewerName;        // ✅ محفوظ كـ String في DB
-    trip.reviewedByRole = reviewerRole;        // ✅ دور المراجع محفوظ في DB
+    trip.reviewedByName = reviewerName;
+    trip.reviewedByRole = reviewerRole;
     trip.reviewedAt = egyptTime;
     trip.reviewNotes = notes?.trim() || '';
     trip.updatedAt = egyptTime;
 
     await trip.save();
-
-    // إنشاء إشعار للموظف الذي سجل التربة
     await createNotification(trip, 'trip_reviewed', req.user, notes);
 
-    console.log('✅ Trip reviewed successfully by:', req.user.email);
-    console.log('✅ Reviewer name saved:', reviewerName, '| Role:', reviewerRole);
-    console.log('✅ Trip ID:', trip._id, 'Status:', trip.status);
-
-    // إعادة البيانات الكاملة للتربة بعد المراجعة مع populate
     const updatedTrip = await Trip.findById(id)
       .populate('stationId', 'name')
-      .populate('reviewedBy', 'name email role');
+      .populate('reviewedBy', 'name email role')
+      .populate('pourLocationId', 'name address');
 
     res.json({
       success: true,
@@ -969,17 +1056,15 @@ router.put('/trips/:id/review', async (req, res) => {
         driverCode: updatedTrip.driverCode || '',
         driverName: updatedTrip.driverName || '',
         loadMeters: updatedTrip.loadMeters,
+        voucherNumber: updatedTrip.voucherNumber || '',
         pourLocation: updatedTrip.pourLocation,
         notes: updatedTrip.notes,
         status: updatedTrip.status,
         imageUrl: updatedTrip.imageUrl,
         imageData: updatedTrip.imageData,
         reviewedBy: updatedTrip.reviewedBy,
-        // ✅ الاسم من الحقل المحفوظ في DB - مضمون 100%
         reviewedByName: updatedTrip.reviewedByName || updatedTrip.reviewedBy?.name || reviewerName,
-        // ✅ الدور من الحقل المحفوظ في DB
         reviewedByRole: updatedTrip.reviewedByRole || updatedTrip.reviewedBy?.role || reviewerRole,
-        // ✅ نص الدور بالعربي
         reviewedByRoleLabel: getRoleLabel(updatedTrip.reviewedByRole || reviewerRole),
         reviewedAt: updatedTrip.reviewedAt,
         reviewNotes: updatedTrip.reviewNotes,
@@ -994,11 +1079,10 @@ router.put('/trips/:id/review', async (req, res) => {
   }
 });
 
-// PUT /trips/:id - تحديث تربة (تعديل البيانات)
 router.put('/trips/:id', async (req, res) => {
   try {
     const { id } = req.params;
-    const { driverCode, driverName, loadMeters, pourLocation, notes, imageData } = req.body;
+    const { driverCode, driverName, loadMeters, pourLocation, voucherNumber, notes, imageData, cancelled } = req.body;
 
     if (!mongoose.Types.ObjectId.isValid(id)) {
       return res.status(400).json({ success: false, message: 'معرف التربة غير صالح' });
@@ -1009,20 +1093,54 @@ router.put('/trips/:id', async (req, res) => {
       return res.status(404).json({ success: false, message: 'التربة غير موجودة' });
     }
 
-    // فقط المسؤول أو من لم تتم مراجعتها يمكنه التعديل
     if (trip.status === 'reviewed' && req.user.role !== 'admin') {
       return res.status(403).json({ success: false, message: 'لا يمكن تعديل تربة تمت مراجعتها بالفعل' });
     }
 
+    // تحديث الحقول الأساسية
     if (driverCode !== undefined) trip.driverCode = driverCode?.trim() || '';
     if (driverName !== undefined) trip.driverName = driverName?.trim() || '';
     if (loadMeters !== undefined) trip.loadMeters = parseFloat(loadMeters);
     if (pourLocation !== undefined) trip.pourLocation = pourLocation?.trim();
+    if (voucherNumber !== undefined) trip.voucherNumber = voucherNumber?.trim().toUpperCase() || '';
     if (notes !== undefined) trip.notes = notes?.trim();
     if (imageData !== undefined) trip.imageData = imageData;
 
-    trip.updatedAt = getEgyptTime();
+    // التعامل مع الإلغاء والاستعادة
+    if (cancelled !== undefined) {
+      const allowedRoles = ['admin', 'gps', 'station_manager'];
+      const canCancel = allowedRoles.includes(req.user.role);
 
+      if (!canCancel) {
+        return res.status(403).json({ success: false, message: 'غير مصرح لك بإلغاء التربات' });
+      }
+
+      // التحقق من صلاحية مدير المحطة
+      if (req.user.role === 'station_manager') {
+        const userStationId = req.user.stationId?._id || req.user.stationId;
+        if (String(trip.stationId) !== String(userStationId)) {
+          return res.status(403).json({ success: false, message: 'لا يمكنك إلغاء تربة من محطة أخرى' });
+        }
+      }
+
+      if (cancelled === true && !trip.isCancelled) {
+        // إلغاء التربة
+        trip.isCancelled = true;
+        trip.cancelledBy = req.user._id;
+        trip.cancelledAt = getEgyptTime();
+        trip.cancelReason = '';
+        await createNotification(trip, 'trip_cancelled', req.user);
+      } else if (cancelled === false && trip.isCancelled) {
+        // استعادة التربة
+        trip.isCancelled = false;
+        trip.cancelledBy = null;
+        trip.cancelledAt = null;
+        trip.cancelReason = '';
+        await createNotification(trip, 'trip_restored', req.user);
+      }
+    }
+
+    trip.updatedAt = getEgyptTime();
     await trip.save();
 
     res.json({
@@ -1033,10 +1151,14 @@ router.put('/trips/:id', async (req, res) => {
         driverName: trip.driverName,
         loadMeters: trip.loadMeters,
         pourLocation: trip.pourLocation,
+        voucherNumber: trip.voucherNumber,
         notes: trip.notes,
+        cancelled: trip.isCancelled,
         updatedAt: trip.updatedAt
       },
-      message: 'تم تحديث التربة بنجاح'
+      message: cancelled !== undefined
+        ? (cancelled ? 'تم إلغاء التربة بنجاح' : 'تم استعادة التربة بنجاح')
+        : 'تم تحديث التربة بنجاح'
     });
   } catch (err) {
     console.error('Error in PUT /trips/:id:', err);
@@ -1044,7 +1166,6 @@ router.put('/trips/:id', async (req, res) => {
   }
 });
 
-// DELETE /trips/:id - حذف تربة
 router.delete('/trips/:id', async (req, res) => {
   try {
     const { id } = req.params;
@@ -1058,17 +1179,18 @@ router.delete('/trips/:id', async (req, res) => {
       return res.status(404).json({ success: false, message: 'التربة غير موجودة' });
     }
 
-    // لا يمكن حذف تربة تمت مراجعتها إلا بواسطة Admin
     if (trip.status === 'reviewed' && req.user.role !== 'admin') {
       return res.status(403).json({ success: false, message: 'لا يمكن حذف تربة تمت مراجعتها. فقط المدير يمكنه حذفها.' });
     }
 
-    // إنشاء إشعار بالحذف
+    // ✅ حذف ملف الصورة إذا كان موجوداً
+    if (trip.imagePath) {
+      await imageHelper.deleteImageFile(trip.imagePath);
+      console.log('✅ Deleted image file for trip:', id);
+    }
+
     await createNotification(trip, 'trip_deleted', req.user);
-
     await Trip.findByIdAndDelete(id);
-
-    console.log(`✅ Trip deleted by ${req.user.email}: ${trip.tripNumber || trip._id}`);
 
     res.json({ success: true, message: 'تم حذف التربة بنجاح' });
   } catch (err) {
@@ -1076,5 +1198,729 @@ router.delete('/trips/:id', async (req, res) => {
     res.status(500).json({ success: false, message: err.message });
   }
 });
+// ==================== CANCEL/RESTORE TRIP ROUTES ====================
+
+/**
+ * PUT /api/trib-movement/trips/:id/cancel
+ * إلغاء تربة
+ * الصلاحيات: admin, gps, station_manager
+ */
+router.put('/trips/:id/cancel', async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { reason } = req.body;
+
+    const allowedRoles = ['admin', 'gps', 'station_manager'];
+    if (!req.user || !allowedRoles.includes(req.user.role)) {
+      return res.status(403).json({
+        success: false,
+        message: 'غير مصرح لك بهذه العملية'
+      });
+    }
+
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({ success: false, message: 'معرف التربة غير صالح' });
+    }
+
+    const trip = await Trip.findById(id);
+    if (!trip) {
+      return res.status(404).json({ success: false, message: 'التربة غير موجودة' });
+    }
+
+    if (req.user.role === 'station_manager') {
+      const userStationId = req.user.stationId?._id || req.user.stationId;
+      if (String(trip.stationId) !== String(userStationId)) {
+        return res.status(403).json({
+          success: false,
+          message: 'لا يمكنك إلغاء تربة من محطة أخرى'
+        });
+      }
+    }
+
+    if (trip.isCancelled) {
+      return res.status(400).json({
+        success: false,
+        message: 'هذه التربة ملغية بالفعل'
+      });
+    }
+
+    trip.isCancelled = true;
+    trip.cancelledBy = req.user._id;
+    trip.cancelledAt = getEgyptTime();
+    trip.cancelReason = reason || '';
+    trip.updatedAt = getEgyptTime();
+    await trip.save();
+
+    await createNotification(trip, 'trip_cancelled', req.user, reason);
+
+    res.json({
+      success: true,
+      message: 'تم إلغاء التربة بنجاح',
+      data: {
+        _id: trip._id,
+        isCancelled: trip.isCancelled,
+        cancelledAt: trip.cancelledAt,
+        cancelReason: trip.cancelReason
+      }
+    });
+
+  } catch (err) {
+    console.error('Error in PUT /trips/:id/cancel:', err);
+    res.status(500).json({ success: false, message: err.message });
+  }
+});
+
+/**
+ * PUT /api/trib-movement/trips/:id/restore
+ * استعادة تربة ملغية
+ * الصلاحيات: admin, gps, station_manager
+ */
+router.put('/trips/:id/restore', async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    const allowedRoles = ['admin', 'gps', 'station_manager'];
+    if (!req.user || !allowedRoles.includes(req.user.role)) {
+      return res.status(403).json({
+        success: false,
+        message: 'غير مصرح لك بهذه العملية'
+      });
+    }
+
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({ success: false, message: 'معرف التربة غير صالح' });
+    }
+
+    const trip = await Trip.findById(id);
+    if (!trip) {
+      return res.status(404).json({ success: false, message: 'التربة غير موجودة' });
+    }
+
+    if (req.user.role === 'station_manager') {
+      const userStationId = req.user.stationId?._id || req.user.stationId;
+      if (String(trip.stationId) !== String(userStationId)) {
+        return res.status(403).json({
+          success: false,
+          message: 'لا يمكنك استعادة تربة من محطة أخرى'
+        });
+      }
+    }
+
+    if (!trip.isCancelled) {
+      return res.status(400).json({
+        success: false,
+        message: 'هذه التربة غير ملغية'
+      });
+    }
+
+    trip.isCancelled = false;
+    trip.cancelledBy = null;
+    trip.cancelledAt = null;
+    trip.cancelReason = '';
+    trip.updatedAt = getEgyptTime();
+    await trip.save();
+
+    await createNotification(trip, 'trip_restored', req.user);
+
+    res.json({
+      success: true,
+      message: 'تم استعادة التربة بنجاح',
+      data: {
+        _id: trip._id,
+        isCancelled: trip.isCancelled
+      }
+    });
+
+  } catch (err) {
+    console.error('Error in PUT /trips/:id/restore:', err);
+    res.status(500).json({ success: false, message: err.message });
+  }
+});
+
+/**
+ * GET /api/trib-movement/trips/cancelled
+ * جلب التربات الملغية
+ */
+router.get('/trips/cancelled', async (req, res) => {
+  try {
+    const allowedRoles = ['admin', 'gps', 'station_manager'];
+    if (!req.user || !allowedRoles.includes(req.user.role)) {
+      return res.status(403).json({
+        success: false,
+        message: 'غير مصرح لك بهذه العملية'
+      });
+    }
+
+    let query = { isCancelled: true };
+
+    if (req.user.role === 'station_manager' && req.user.stationId) {
+      query.stationId = req.user.stationId;
+    }
+
+    if (req.query.stationId && mongoose.Types.ObjectId.isValid(req.query.stationId)) {
+      query.stationId = req.query.stationId;
+    }
+
+    const cancelledTrips = await Trip.find(query)
+      .populate('stationId', 'name')
+      .populate('cancelledBy', 'name email')
+      .populate('createdBy', 'name email')
+      .sort({ cancelledAt: -1 });
+
+    res.json({
+      success: true,
+      data: cancelledTrips,
+      count: cancelledTrips.length
+    });
+
+  } catch (err) {
+    console.error('Error in GET /trips/cancelled:', err);
+    res.status(500).json({ success: false, message: err.message });
+  }
+});
+
+// ==================== POUR LOCATIONS ROUTES ====================
+
+// GET /pour-locations - جلب مواقع الصبة
+router.get('/pour-locations', async (req, res) => {
+  try {
+    let query = {};
+
+    if ((req.user.role === 'station_manager' || req.user.role === 'employee') && req.user.stationId) {
+      query.stationId = req.user.stationId;
+      query.isActive = true;
+    } else if (req.query.stationId && mongoose.Types.ObjectId.isValid(req.query.stationId)) {
+      query.stationId = req.query.stationId;
+    }
+
+    const locations = await PourLocation.find(query)
+      .populate('stationId', 'name')
+      .sort({ name: 1 });
+
+    res.json({ success: true, data: locations });
+  } catch (err) {
+    console.error('Error in GET /pour-locations:', err);
+    res.status(500).json({ success: false, message: err.message });
+  }
+});
+
+// GET /pour-locations/station/:stationId
+router.get('/pour-locations/station/:stationId', async (req, res) => {
+  try {
+    const { stationId } = req.params;
+    const { showAll } = req.query;
+
+    if (!mongoose.Types.ObjectId.isValid(stationId)) {
+      return res.status(400).json({ success: false, message: 'معرف المحطة غير صالح' });
+    }
+
+    let query = { stationId: new mongoose.Types.ObjectId(stationId) };
+
+    const isAdminOrGPS = req.user.role === 'admin' || req.user.role === 'gps';
+    const userStationId = req.user.stationId?._id
+      ? req.user.stationId._id
+      : req.user.stationId;
+
+    if (!isAdminOrGPS || showAll !== 'true') {
+      if (req.user.role === 'station_manager') {
+        if (String(userStationId) !== stationId) {
+          return res.status(403).json({ success: false, message: 'غير مصرح لك بعرض مواقع محطة أخرى' });
+        }
+      }
+      query.isActive = true;
+    }
+
+    const locations = await PourLocation.find(query).sort({ name: 1 });
+
+    console.log(`📍 Found ${locations.length} pour locations for station ${stationId} (showAll: ${showAll === 'true'})`);
+    res.json({ success: true, data: locations });
+  } catch (err) {
+    console.error('Error in GET /pour-locations/station/:stationId:', err);
+    res.status(500).json({ success: false, message: err.message });
+  }
+});
+
+// POST /pour-locations - إضافة موقع صبة جديد
+router.post('/pour-locations', async (req, res) => {
+  try {
+    const { name, stationId, address, notes } = req.body;
+
+    if (!name || name.trim() === '') {
+      return res.status(400).json({ success: false, message: 'اسم موقع الصبة مطلوب' });
+    }
+
+    let targetStationId = stationId;
+    if (req.user.role === 'station_manager') {
+      targetStationId = req.user.stationId;
+    }
+
+    if (!targetStationId) {
+      return res.status(400).json({ success: false, message: 'المحطة مطلوبة' });
+    }
+
+    const station = await Station.findById(targetStationId);
+    if (!station) {
+      return res.status(404).json({ success: false, message: 'المحطة غير موجودة' });
+    }
+
+    const existing = await PourLocation.findOne({
+      stationId: targetStationId,
+      name: { $regex: new RegExp(`^${name.trim()}$`, 'i') }
+    });
+
+    if (existing) {
+      return res.status(409).json({ success: false, message: 'هذا الموقع موجود مسبقاً في هذه المحطة' });
+    }
+
+    const location = new PourLocation({
+      name: name.trim(),
+      stationId: targetStationId,
+      stationName: station.name,
+      address: address?.trim() || '',
+      notes: notes?.trim() || '',
+      createdBy: req.user._id,
+      updatedBy: req.user._id,
+      createdAt: getEgyptTime(),
+      updatedAt: getEgyptTime(),
+      isActive: true
+    });
+
+    const saved = await location.save();
+
+    res.status(201).json({
+      success: true,
+      data: saved,
+      message: 'تم إضافة موقع الصبة بنجاح'
+    });
+  } catch (err) {
+    console.error('Error in POST /pour-locations:', err);
+    res.status(400).json({ success: false, message: err.message });
+  }
+});
+
+// PUT /pour-locations/:id - تعديل موقع صبة
+router.put('/pour-locations/:id', async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { name, address, notes, isActive } = req.body;
+
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({ success: false, message: 'معرف الموقع غير صالح' });
+    }
+
+    const location = await PourLocation.findById(id);
+    if (!location) {
+      return res.status(404).json({ success: false, message: 'الموقع غير موجود' });
+    }
+
+    if (req.user.role === 'station_manager' && String(location.stationId) !== String(req.user.stationId)) {
+      return res.status(403).json({ success: false, message: 'لا يمكنك تعديل موقع من محطة أخرى' });
+    }
+
+    if (name && name.trim() !== location.name) {
+      const existing = await PourLocation.findOne({
+        stationId: location.stationId,
+        name: { $regex: new RegExp(`^${name.trim()}$`, 'i') },
+        _id: { $ne: id }
+      });
+      if (existing) {
+        return res.status(409).json({ success: false, message: 'هذا الاسم موجود مسبقاً في هذه المحطة' });
+      }
+      location.name = name.trim();
+    }
+
+    if (address !== undefined) location.address = address?.trim() || '';
+    if (notes !== undefined) location.notes = notes?.trim() || '';
+    if (isActive !== undefined) location.isActive = isActive;
+
+    location.updatedBy = req.user._id;
+    location.updatedAt = getEgyptTime();
+
+    await location.save();
+
+    res.json({
+      success: true,
+      data: location,
+      message: 'تم تعديل موقع الصبة بنجاح'
+    });
+  } catch (err) {
+    console.error('Error in PUT /pour-locations/:id:', err);
+    res.status(500).json({ success: false, message: err.message });
+  }
+});
+
+// DELETE /pour-locations/:id - حذف موقع صبة (Soft Delete)
+router.delete('/pour-locations/:id', async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    console.log('=== DELETE POUR LOCATION ===');
+    console.log('ID:', id);
+    console.log('User Role:', req.user?.role);
+    console.log('User StationId:', req.user?.stationId);
+
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({ success: false, message: 'معرف الموقع غير صالح' });
+    }
+
+    const location = await PourLocation.findById(id);
+    if (!location) {
+      return res.status(404).json({ success: false, message: 'الموقع غير موجود' });
+    }
+
+    console.log('Location found:', location.name, 'StationId:', location.stationId);
+
+    const userStationId = req.user.stationId?._id
+      ? String(req.user.stationId._id)
+      : String(req.user.stationId);
+
+    const locationStationId = String(location.stationId);
+
+    console.log('User Station ID (extracted):', userStationId);
+    console.log('Location Station ID:', locationStationId);
+
+    let isAuthorized = false;
+
+    if (req.user.role === 'station_manager') {
+      if (userStationId === locationStationId) {
+        isAuthorized = true;
+        console.log('✅ Station manager authorized - location belongs to their station');
+      } else {
+        console.log('❌ Station mismatch');
+        return res.status(403).json({ success: false, message: 'لا يمكنك حذف موقع من محطة أخرى' });
+      }
+    } else if (req.user.role === 'admin' || req.user.role === 'gps') {
+      isAuthorized = true;
+      console.log('✅ Admin/GPS authorized');
+    } else {
+      console.log('❌ Unauthorized role:', req.user.role);
+      return res.status(403).json({ success: false, message: 'غير مصرح لك بهذه العملية' });
+    }
+
+    if (!isAuthorized) {
+      return res.status(403).json({ success: false, message: 'غير مصرح لك بهذه العملية' });
+    }
+
+    location.isActive = false;
+    location.updatedBy = req.user._id;
+    location.updatedAt = getEgyptTime();
+    await location.save();
+
+    console.log('✅ SUCCESS: Location hidden successfully!');
+
+    res.json({
+      success: true,
+      message: 'تم إخفاء موقع الصبة بنجاح'
+    });
+  } catch (err) {
+    console.error('Error in DELETE /pour-locations/:id:', err);
+    res.status(500).json({ success: false, message: err.message });
+  }
+});
+
+// PUT /pour-locations/:id/restore - استعادة موقع محذوف
+router.put('/pour-locations/:id/restore', async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    if (req.user.role !== 'admin' && req.user.role !== 'gps') {
+      return res.status(403).json({ success: false, message: 'غير مصرح لك بهذه العملية' });
+    }
+
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({ success: false, message: 'معرف الموقع غير صالح' });
+    }
+
+    const location = await PourLocation.findById(id);
+    if (!location) {
+      return res.status(404).json({ success: false, message: 'الموقع غير موجود' });
+    }
+
+    location.isActive = true;
+    location.updatedBy = req.user._id;
+    location.updatedAt = getEgyptTime();
+    await location.save();
+
+    res.json({
+      success: true,
+      data: location,
+      message: 'تم استعادة موقع الصبة بنجاح'
+    });
+  } catch (err) {
+    console.error('Error in PUT /pour-locations/:id/restore:', err);
+    res.status(500).json({ success: false, message: err.message });
+  }
+});
+
+
+
+// ==================== ADMIN EDIT TRIP ROUTE ====================
+
+router.put('/trips/:id/admin-edit', async (req, res) => {
+  try {
+    const { id } = req.params;
+    const {
+      voucherNumber,
+      employeeCode,
+      driverCode,
+      driverName,
+      loadMeters,
+      pourLocationId,
+      pourLocation,
+      notes,
+      imageData
+    } = req.body;
+
+    // التحقق من الصلاحيات - فقط admin أو gps
+    if (!req.user || (req.user.role !== 'admin' && req.user.role !== 'gps')) {
+      return res.status(403).json({
+        success: false,
+        message: 'غير مصرح لك بهذه العملية. فقط المدير أو مشرف GPS يمكنه تعديل التربات.'
+      });
+    }
+
+    // التحقق من صحة المعرف
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({ success: false, message: 'معرف التربة غير صالح' });
+    }
+
+    // البحث عن التربة
+    const trip = await Trip.findById(id);
+    if (!trip) {
+      return res.status(404).json({ success: false, message: 'التربة غير موجودة' });
+    }
+
+    const egyptTime = getEgyptTime();
+    const updatedFields = [];
+
+    // 1. تحديث رقم البون
+    if (voucherNumber !== undefined && voucherNumber.trim() !== '') {
+      const newVoucher = voucherNumber.trim().toUpperCase();
+
+      if (newVoucher !== trip.voucherNumber) {
+        const existingTrip = await Trip.findOne({
+          stationId: trip.stationId,
+          voucherNumber: newVoucher,
+          _id: { $ne: id },
+          isCancelled: false
+        });
+
+        if (existingTrip) {
+          return res.status(409).json({
+            success: false,
+            message: `رقم البون "${newVoucher}" موجود مسبقاً في نفس المحطة`
+          });
+        }
+
+        trip.voucherNumber = newVoucher;
+        updatedFields.push('رقم البون');
+      }
+    }
+
+    // 2. تحديث كود الموظف
+    if (employeeCode !== undefined && employeeCode.trim() !== '') {
+      if (employeeCode.trim() !== trip.employeeCode) {
+        const employee = await User.findOne({
+          $or: [{ email: employeeCode.trim() }, { code: employeeCode.trim() }]
+        });
+
+        trip.employeeCode = employeeCode.trim();
+        trip.employeeName = employee ? employee.name : '';
+        updatedFields.push('كود الموظف');
+      }
+    }
+
+    // 3. تحديث كود السائق واسمه
+    if (driverCode !== undefined) {
+      if (driverCode.trim() !== trip.driverCode) {
+        trip.driverCode = driverCode.trim();
+        updatedFields.push('كود السائق');
+      }
+    }
+
+    if (driverName !== undefined) {
+      if (driverName.trim() !== trip.driverName) {
+        trip.driverName = driverName.trim();
+        updatedFields.push('اسم السائق');
+      }
+    }
+
+    // 4. تحديث الكمية
+    if (loadMeters !== undefined && !isNaN(parseFloat(loadMeters))) {
+      const newLoadMeters = parseFloat(loadMeters);
+      if (newLoadMeters !== trip.loadMeters) {
+        if (newLoadMeters <= 0) {
+          return res.status(400).json({
+            success: false,
+            message: 'الكمية يجب أن تكون أكبر من 0'
+          });
+        }
+        trip.loadMeters = newLoadMeters;
+        updatedFields.push('الكمية');
+      }
+    }
+
+    // 5. تحديث موقع الصبة
+    if (pourLocationId !== undefined || pourLocation !== undefined) {
+      let newPourLocation = trip.pourLocation;
+      let newPourLocationId = trip.pourLocationId;
+
+      if (pourLocationId && mongoose.Types.ObjectId.isValid(pourLocationId)) {
+        const location = await PourLocation.findById(pourLocationId);
+        if (location && location.isActive) {
+          newPourLocationId = location._id;
+          newPourLocation = location.name;
+        }
+      } else if (pourLocation && pourLocation.trim() !== '') {
+        newPourLocationId = null;
+        newPourLocation = pourLocation.trim();
+      }
+
+      if (newPourLocation !== trip.pourLocation || String(newPourLocationId) !== String(trip.pourLocationId)) {
+        trip.pourLocationId = newPourLocationId;
+        trip.pourLocation = newPourLocation;
+        updatedFields.push('موقع الصبة');
+      }
+    }
+
+    // 6. تحديث الملاحظات
+    if (notes !== undefined) {
+      if (notes.trim() !== (trip.notes || '')) {
+        trip.notes = notes.trim();
+        updatedFields.push('الملاحظات');
+      }
+    }
+
+    // ============================================================
+    // 7. تحديث الصورة - معدل لحفظ الصور في ملفات
+    // ============================================================
+    if (imageData !== undefined) {
+      const oldImagePath = trip.imagePath;
+      
+      // حالة 1: تم إرسال صورة base64 جديدة
+      if (imageData && typeof imageData === 'string' && imageData.startsWith('data:image')) {
+        // حذف الصورة القديمة إذا كانت في ملف
+        if (oldImagePath) {
+          await imageHelper.deleteImageFile(oldImagePath);
+          console.log('✅ Deleted old image file:', oldImagePath);
+        }
+        
+        // حفظ الصورة الجديدة في ملف
+        const newImagePath = await imageHelper.saveImageToFile(
+          imageData,
+          trip._id.toString(),
+          trip.voucherNumber
+        );
+        
+        if (newImagePath) {
+          trip.imagePath = newImagePath;
+          trip.imageData = null;  // تنظيف البيانات القديمة
+          updatedFields.push('الصورة (ملف)');
+          console.log('✅ New image saved to file:', newImagePath);
+        } else {
+          // فشل الحفظ في ملف - نخزن كـ base64 (حالة نادرة)
+          trip.imageData = imageData;
+          trip.imagePath = null;
+          updatedFields.push('الصورة (base64)');
+          console.log('⚠️ Failed to save image to file, stored as base64');
+        }
+      } 
+      // حالة 2: تم إرسال null أو string فارغ - حذف الصورة
+      else if (!imageData || imageData === '') {
+        if (oldImagePath) {
+          await imageHelper.deleteImageFile(oldImagePath);
+          console.log('✅ Deleted image file:', oldImagePath);
+        }
+        trip.imagePath = null;
+        trip.imageData = null;
+        updatedFields.push('حذف الصورة');
+      }
+      // حالة 3: تم إرسال مسار صورة موجود (لا داعي للتغيير)
+      else if (imageData !== trip.imagePath && !imageData.startsWith('data:image')) {
+        // صورة من مسار موجود (مثل /uploads/trips/xxx.jpg)
+        trip.imagePath = imageData;
+        updatedFields.push('تحديث مسار الصورة');
+      }
+    }
+
+    // تحديث وقت التعديل
+    trip.updatedAt = egyptTime;
+
+    // إضافة سجل التعديل في الملاحظات
+    if (updatedFields.length > 0) {
+      const adminName = req.user.name || req.user.email || 'المدير';
+      const editLog = `[${formatEgyptTime(egyptTime)}] تم تعديل بواسطة ${adminName}: ${updatedFields.join(', ')}`;
+      trip.notes = trip.notes ? `${editLog}\n${trip.notes}` : editLog;
+    }
+
+    await trip.save();
+
+    // تحديث الإشعار
+    try {
+      const notification = new Notification({
+        title: '✏️ تم تعديل تربة',
+        message: `تم تعديل التربة رقم ${trip.tripNumber || trip._id.toString().slice(-6)} بواسطة ${req.user.name || 'المدير'}`,
+        type: 'trip_edited',
+        tripId: trip._id,
+        recipients: [trip.createdBy],
+        tripNumber: trip.tripNumber || trip._id.toString().slice(-6),
+        stationName: trip.stationName,
+        loadMeters: trip.loadMeters,
+        pourLocation: trip.pourLocation,
+        notes: `تم تعديل: ${updatedFields.join(', ')}`,
+        reviewedBy: { _id: req.user._id, name: req.user.name }
+      });
+      await notification.save();
+    } catch (err) {
+      console.error('Error creating edit notification:', err);
+    }
+
+    // إعادة البيانات المحدثة
+    const updatedTrip = await Trip.findById(id)
+      .populate('stationId', 'name')
+      .populate('reviewedBy', 'name email role')
+      .populate('pourLocationId', 'name address');
+
+    res.json({
+      success: true,
+      message: `تم تعديل التربة بنجاح (${updatedFields.length} تعديل)`,
+      data: {
+        _id: updatedTrip._id,
+        tripNumber: updatedTrip.tripNumber,
+        stationId: updatedTrip.stationId?._id || updatedTrip.stationId,
+        stationName: updatedTrip.stationId?.name || 'غير محدد',
+        truckCode: updatedTrip.truckCode,
+        mixerId: updatedTrip.mixerId,
+        mixerName: updatedTrip.mixerName || '',
+        employeeCode: updatedTrip.employeeCode,
+        employeeName: updatedTrip.employeeName,
+        driverCode: updatedTrip.driverCode || '',
+        driverName: updatedTrip.driverName || '',
+        loadMeters: updatedTrip.loadMeters,
+        voucherNumber: updatedTrip.voucherNumber || '',
+        pourLocationId: updatedTrip.pourLocationId,
+        pourLocation: updatedTrip.pourLocation,
+        notes: updatedTrip.notes,
+        status: updatedTrip.status,
+        imageUrl: updatedTrip.imagePath || updatedTrip.imageData,  // الأولوية للمسار الجديد
+        imagePath: updatedTrip.imagePath,
+        imageData: updatedTrip.imageData,
+        reviewedBy: updatedTrip.reviewedBy,
+        reviewedByName: updatedTrip.reviewedByName || updatedTrip.reviewedBy?.name || '',
+        reviewedAt: updatedTrip.reviewedAt,
+        createdAt: updatedTrip.createdAt,
+        createdAtFormatted: updatedTrip.createdAt ? formatEgyptTime(updatedTrip.createdAt) : null,
+        updatedAt: updatedTrip.updatedAt,
+        updatedAtFormatted: formatEgyptTime(updatedTrip.updatedAt)
+      }
+    });
+
+  } catch (err) {
+    console.error('Error in PUT /trips/:id/admin-edit:', err);
+    res.status(500).json({ success: false, message: err.message });
+  }
+});
+
+
 
 module.exports = router;

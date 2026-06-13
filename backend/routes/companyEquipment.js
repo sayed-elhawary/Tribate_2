@@ -115,6 +115,7 @@ router.delete('/delete-all', auth, async (req, res) => {
 });
 
 // رفع ملف Excel (محسن)
+// رفع ملف Excel لمعدات الشركة
 router.post('/upload-excel', auth, upload.single('file'), async (req, res) => {
   let filePath = null;
   try {
@@ -135,6 +136,7 @@ router.post('/upload-excel', auth, upload.single('file'), async (req, res) => {
     const savedRecords = [];
     const errors = [];
 
+    // دالة تحويل التاريخ من Excel
     const parseExcelDate = (value) => {
       if (!value || value === '') return null;
       if (typeof value === 'number') {
@@ -143,6 +145,7 @@ router.post('/upload-excel', auth, upload.single('file'), async (req, res) => {
       }
       if (typeof value === 'string') {
         const trimmed = value.trim();
+        // تنسيق DD/MM/YYYY
         if (trimmed.includes('/')) {
           const parts = trimmed.split('/');
           if (parts.length === 3) {
@@ -150,6 +153,7 @@ router.post('/upload-excel', auth, upload.single('file'), async (req, res) => {
             return isNaN(date.getTime()) ? null : date;
           }
         }
+        // تنسيق YYYY-MM-DD
         if (trimmed.includes('-')) {
           const date = new Date(trimmed);
           return isNaN(date.getTime()) ? null : date;
@@ -158,29 +162,43 @@ router.post('/upload-excel', auth, upload.single('file'), async (req, res) => {
       return null;
     };
 
-    const rowsToProcess = data.slice(1); // من الأعلى للأسفل
-
-    for (let i = 0; i < rowsToProcess.length; i++) {
-      const row = rowsToProcess[i];
+    // تخطي الصف الأول (الرؤوس) - حسب ملف الـ Excel المرفق
+    // الأعمدة: [0]م, [1]نوع السيارة, [2]كود السياره, [3]رقم سيارة, [4]رقم الموتور, 
+    // [5]رقم الشاسيه, [6]تاريخ انتهاء الترخيص, [7]تاريخ الشراء, [8]تاريخ انتهاء الضريبة,
+    // [9]نهاية وثيقة التامين, [10]جهة التامين, [11]رخصة تصريح, [12]ملاحظات
+    for (let i = 1; i < data.length; i++) {
+      const row = data[i];
       if (!row || row.length === 0 || row.every(cell => cell == null || String(cell).trim() === '')) continue;
 
       try {
+        // بناء كائن المعدة حسب نموذج CompanyEquipment
         const equipmentData = {
-          equipmentName: row[0] || `معدة ${i + 1}`,
-          location: row[1] || '',
-          deviceType: row[2] || 'GT06N',
-          simType: row[3] || '',
-          simNumber: row[4] || '',
-          simSerial: row[5] || '',
-          deviceSerial: row[6] || '',
-          packageRenewalDate: parseExcelDate(row[7]),
-          subscriptionRenewalDate: parseExcelDate(row[8]),
-          notes: row[9] || '',
-          createdBy: req.user.id
+          vehicleType: row[1] ? String(row[1]).trim() : 'خلاط خرسانة',
+          carCode: row[2] ? String(row[2]).trim() : '',
+          carNumber: row[3] ? String(row[3]).trim() : '',
+          engineNumber: row[4] ? String(row[4]).trim() : '',
+          chassisNumber: row[5] ? String(row[5]).trim() : '',
+          licenseExpiryDate: parseExcelDate(row[6]),
+          purchaseDate: parseExcelDate(row[7]),
+          taxExpiryDate: parseExcelDate(row[8]),
+          insuranceExpiryDate: parseExcelDate(row[9]),
+          insuranceCompany: row[10] ? String(row[10]).trim() : '',
+          permitLicense: row[11] ? String(row[11]).trim() : '',
+          notes: row[12] ? String(row[12]).trim() : '',
+          createdBy: req.user.id,
+          serialNumber: ''  // قيمة افتراضية
         };
 
-        if (!equipmentData.equipmentName || equipmentData.equipmentName.trim() === '') {
-          errors.push({ row: i + 2, error: 'اسم المعدة مطلوب' });
+        // التحقق من وجود كود السيارة (حقل مطلوب)
+        if (!equipmentData.carCode) {
+          errors.push({ row: i + 1, error: 'كود السيارة مطلوب' });
+          continue;
+        }
+
+        // التحقق من عدم وجود كود مكرر
+        const existing = await CompanyEquipment.findOne({ carCode: equipmentData.carCode });
+        if (existing) {
+          errors.push({ row: i + 1, error: `كود السيارة "${equipmentData.carCode}" موجود مسبقاً` });
           continue;
         }
 
@@ -188,11 +206,12 @@ router.post('/upload-excel', auth, upload.single('file'), async (req, res) => {
         await equipment.save();
         savedRecords.push(equipment);
       } catch (error) {
-        console.error(`Error in row ${i + 2}:`, error.message);
-        errors.push({ row: i + 2, error: error.message });
+        console.error(`Error in row ${i + 1}:`, error.message);
+        errors.push({ row: i + 1, error: error.message });
       }
     }
 
+    // حذف الملف المؤقت
     if (filePath && fs.existsSync(filePath)) {
       fs.unlinkSync(filePath);
     }
@@ -212,7 +231,6 @@ router.post('/upload-excel', auth, upload.single('file'), async (req, res) => {
     res.status(500).json({ success: false, message: 'خطأ في معالجة الملف: ' + error.message });
   }
 });
-
 router.get('/test', (req, res) => {
   res.json({ success: true, message: 'API is working!' });
 });

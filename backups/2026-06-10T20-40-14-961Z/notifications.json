@@ -1,0 +1,1615 @@
+[
+  {
+    "_id": "6a27e980896916105217ad8e",
+    "title": "📦 تربة جديدة مسجلة",
+    "message": "تم تسجيل تربة جديدة من امبابه بكمية 9 م³ إلى موقع امبابه",
+    "type": "new_trip",
+    "targetRole": "all",
+    "isRead": true,
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "readAt": "2026-06-09T10:42:55.129Z",
+        "_id": "6a27ee2f896916105217afdd"
+      }
+    ],
+    "reviewedBy": null,
+    "priority": "medium",
+    "createdAt": "2026-06-09T10:22:56.151Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a2829d93fc32e5d4f01556e",
+    "title": "📦 تربة جديدة مسجلة",
+    "message": "تم تسجيل تربة جديدة من المشير1 بكمية 9 م³ إلى موقع بيت الوطن - رقم البون: 36363",
+    "type": "new_trip",
+    "targetRole": "all",
+    "isRead": true,
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "readAt": "2026-06-09T15:05:30.767Z",
+        "_id": "6a282bba3fc32e5d4f0156f1"
+      }
+    ],
+    "reviewedBy": null,
+    "priority": "medium",
+    "createdAt": "2026-06-09T14:57:29.269Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a282e12507b2af2cf4a33e8",
+    "title": "📦 تربة جديدة مسجلة",
+    "message": "تم تسجيل تربة جديدة من المشير1 بكمية 9 م³ إلى موقع بيت الوطن - رقم البون: 3636",
+    "type": "new_trip",
+    "targetRole": "all",
+    "isRead": true,
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "_id": "6a290c4b5bd25f6fab5c315f",
+        "readAt": "2026-06-10T07:03:39.575Z"
+      }
+    ],
+    "reviewedBy": null,
+    "priority": "medium",
+    "createdAt": "2026-06-09T15:15:30.414Z",
+    "__v": 1
+  },
+  {
+    "_id": "6a283327edce0ef38cc60add",
+    "title": "📦 تربة جديدة مسجلة",
+    "message": "تم تسجيل تربة جديدة من المشير1 بكمية 6 م³ إلى موقع بيت الوطن م / رانيا اسكندر - رقم البون: 3636",
+    "type": "new_trip",
+    "targetRole": "all",
+    "isRead": true,
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "_id": "6a290a995bd25f6fab5c2a73",
+        "readAt": "2026-06-10T06:56:25.969Z"
+      }
+    ],
+    "reviewedBy": null,
+    "priority": "medium",
+    "createdAt": "2026-06-09T15:37:11.450Z",
+    "__v": 1
+  },
+  {
+    "_id": "6a28385454a1ddb7cad49ac3",
+    "title": "📦 تربة جديدة مسجلة",
+    "message": "تم تسجيل تربة جديدة من المشير1 بكمية 9 م³ إلى موقع بيت الوطن م / رانيا اسكندر - رقم البون: 3636",
+    "type": "new_trip",
+    "targetRole": "all",
+    "isRead": true,
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "readAt": "2026-06-09T16:02:59.310Z",
+        "_id": "6a28393354a1ddb7cad49cab"
+      }
+    ],
+    "reviewedBy": null,
+    "priority": "medium",
+    "createdAt": "2026-06-09T15:59:16.141Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a2855b3fd01b5c5ddf25671",
+    "title": "✅ تمت مراجعة التربة",
+    "message": "تمت مراجعة التربة رقم d49ac0 بواسطة مدير النظام - رقم البون: 3636",
+    "type": "trip_reviewed",
+    "targetRole": "all",
+    "isRead": true,
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "_id": "6a290c575bd25f6fab5c3182",
+        "readAt": "2026-06-10T07:03:51.249Z"
+      }
+    ],
+    "reviewedBy": "69e8a53974875d363282827e",
+    "priority": "medium",
+    "createdAt": "2026-06-09T18:04:35.790Z",
+    "__v": 1
+  },
+  {
+    "_id": "6a2869433562ed5fb495147c",
+    "title": "📦 تربة جديدة مسجلة",
+    "message": "تم تسجيل تربة جديدة من المشير1 بكمية 5 م³ إلى موقع بيت الوطن م / رانيا اسكندر - رقم البون: 2552",
+    "type": "new_trip",
+    "targetRole": "all",
+    "isRead": true,
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "_id": "6a290a8c5bd25f6fab5c2a4d",
+        "readAt": "2026-06-10T06:56:12.599Z"
+      }
+    ],
+    "reviewedBy": null,
+    "priority": "medium",
+    "createdAt": "2026-06-09T19:28:03.344Z",
+    "__v": 1
+  },
+  {
+    "_id": "6a2869b73562ed5fb49515ef",
+    "title": "📦 تربة جديدة مسجلة",
+    "message": "تم تسجيل تربة جديدة من المشير1 بكمية 9 م³ إلى موقع بيت الوطن م / رانيا اسكندر - رقم البون: 2525",
+    "type": "new_trip",
+    "targetRole": "all",
+    "isRead": true,
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "_id": "6a290a885bd25f6fab5c2a25",
+        "readAt": "2026-06-10T06:56:08.663Z"
+      }
+    ],
+    "reviewedBy": null,
+    "priority": "medium",
+    "createdAt": "2026-06-09T19:29:59.451Z",
+    "__v": 1
+  },
+  {
+    "_id": "6a2869d93562ed5fb4951679",
+    "title": "📦 تربة جديدة مسجلة",
+    "message": "تم تسجيل تربة جديدة من المشير1 بكمية 9 م³ إلى موقع بيت الوطن م / رانيا اسكندر - رقم البون: 2020",
+    "type": "new_trip",
+    "targetRole": "all",
+    "isRead": true,
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "_id": "6a290a795bd25f6fab5c29ed",
+        "readAt": "2026-06-10T06:55:53.405Z"
+      }
+    ],
+    "reviewedBy": null,
+    "priority": "medium",
+    "createdAt": "2026-06-09T19:30:33.535Z",
+    "__v": 1
+  },
+  {
+    "_id": "6a286fb12d6dc236befdb055",
+    "title": "📦 تربة جديدة مسجلة",
+    "message": "تم تسجيل تربة جديدة من المشير1 بكمية 9 م³ إلى موقع بيت الوطن م / رانيا اسكندر - رقم البون: 2000",
+    "type": "new_trip",
+    "targetRole": "all",
+    "isRead": true,
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "_id": "6a290a6b5bd25f6fab5c29bd",
+        "readAt": "2026-06-10T06:55:39.557Z"
+      }
+    ],
+    "reviewedBy": null,
+    "priority": "medium",
+    "createdAt": "2026-06-09T19:55:29.962Z",
+    "__v": 1
+  },
+  {
+    "_id": "6a2871d9c5bdd90aa491160b",
+    "title": "📦 تربة جديدة مسجلة",
+    "message": "تم تسجيل تربة جديدة من المشير1 بكمية 9 م³ إلى موقع بيت الوطن م / رانيا اسكندر - رقم البون: 55",
+    "type": "new_trip",
+    "targetRole": "all",
+    "isRead": true,
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "_id": "6a2900369d6579381c98fa35",
+        "readAt": "2026-06-10T06:12:06.471Z"
+      }
+    ],
+    "reviewedBy": null,
+    "priority": "medium",
+    "createdAt": "2026-06-09T20:04:41.283Z",
+    "__v": 1
+  },
+  {
+    "_id": "6a287241c5bdd90aa4911757",
+    "title": "📦 تربة جديدة مسجلة",
+    "message": "تم تسجيل تربة جديدة من المشير1 بكمية 9 م³ إلى موقع بيت الوطن م / رانيا اسكندر - رقم البون: 90",
+    "type": "new_trip",
+    "targetRole": "all",
+    "isRead": true,
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "_id": "6a29002b9d6579381c98fa14",
+        "readAt": "2026-06-10T06:11:55.647Z"
+      }
+    ],
+    "reviewedBy": null,
+    "priority": "medium",
+    "createdAt": "2026-06-09T20:06:25.537Z",
+    "__v": 1
+  },
+  {
+    "_id": "6a2873189d6579381c98f18a",
+    "title": "📦 تربة جديدة مسجلة",
+    "message": "تم تسجيل تربة جديدة من المشير1 بكمية 9 م³ إلى موقع بيت الوطن م / رانيا اسكندر - رقم البون: 100",
+    "type": "new_trip",
+    "targetRole": "all",
+    "isRead": true,
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "_id": "6a2900239d6579381c98fa00",
+        "readAt": "2026-06-10T06:11:47.388Z"
+      }
+    ],
+    "reviewedBy": null,
+    "priority": "medium",
+    "createdAt": "2026-06-09T20:10:00.367Z",
+    "__v": 1
+  },
+  {
+    "_id": "6a28fbd89d6579381c98f711",
+    "title": "📦 تربة جديدة مسجلة",
+    "message": "تم تسجيل تربة جديدة من المشير1 بكمية 9 م³ إلى موقع بيت الوطن م / رانيا اسكندر - رقم البون: 123",
+    "type": "new_trip",
+    "targetRole": "all",
+    "isRead": true,
+    "reviewedBy": null,
+    "priority": "medium",
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "_id": "6a28fbec9d6579381c98f750",
+        "readAt": "2026-06-10T05:53:48.245Z"
+      }
+    ],
+    "createdAt": "2026-06-10T05:53:28.044Z",
+    "__v": 1
+  },
+  {
+    "_id": "6a28fbf49d6579381c98f768",
+    "title": "✅ تمت مراجعة التربة",
+    "message": "تمت مراجعة التربة رقم 98f70a بواسطة مدير النظام - رقم البون: 123",
+    "type": "trip_reviewed",
+    "targetRole": "all",
+    "isRead": true,
+    "reviewedBy": "69e8a53974875d363282827e",
+    "priority": "medium",
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "_id": "6a28fdb09d6579381c98f879",
+        "readAt": "2026-06-10T06:01:20.552Z"
+      }
+    ],
+    "createdAt": "2026-06-10T05:53:56.404Z",
+    "__v": 1
+  },
+  {
+    "_id": "6a290b075bd25f6fab5c2c7b",
+    "title": "📦 تربة جديدة مسجلة",
+    "message": "تم تسجيل تربة جديدة من المشير1 بكمية 9 م³ إلى موقع بيت الوطن م / رانيا اسكندر - رقم البون: 133",
+    "type": "new_trip",
+    "targetRole": "all",
+    "isRead": true,
+    "reviewedBy": null,
+    "priority": "medium",
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "_id": "6a290b705bd25f6fab5c2e01",
+        "readAt": "2026-06-10T07:00:00.639Z"
+      }
+    ],
+    "createdAt": "2026-06-10T06:58:15.678Z",
+    "__v": 1
+  },
+  {
+    "_id": "6a2920647b514d5e005e1aee",
+    "title": "📦 تربة جديدة مسجلة",
+    "message": "تم تسجيل تربة جديدة من المشير1 بكمية 9 م³ إلى موقع بيت الوطن م / رانيا اسكندر - رقم البون: 35977",
+    "type": "new_trip",
+    "targetRole": "all",
+    "isRead": true,
+    "reviewedBy": null,
+    "priority": "medium",
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "_id": "6a29208f7b514d5e005e1bdc",
+        "readAt": "2026-06-10T08:30:07.521Z"
+      }
+    ],
+    "createdAt": "2026-06-10T08:29:24.267Z",
+    "__v": 1
+  },
+  {
+    "_id": "6a29343d2433c44ee3caa063",
+    "title": "📦 تربة جديدة مسجلة",
+    "message": "تم تسجيل تربة جديدة من المشير1 بكمية 8 م³ إلى موقع بيت الوطن م / رانيا اسكندر - رقم البون: 550",
+    "type": "new_trip",
+    "targetRole": "all",
+    "isRead": true,
+    "reviewedBy": null,
+    "priority": "medium",
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "_id": "6a2938372433c44ee3caa89d",
+        "readAt": "2026-06-10T10:11:03.591Z"
+      }
+    ],
+    "createdAt": "2026-06-10T09:54:05.754Z",
+    "__v": 1
+  },
+  {
+    "_id": "6a2976ba4fd659546cfb3c72",
+    "title": "📦 تربة جديدة مسجلة",
+    "message": "تم تسجيل تربة جديدة من امبابه بكمية 9 م³ إلى موقع مشروع مول وايت بالاس - رقم البون: 75016",
+    "type": "new_trip",
+    "targetRole": "all",
+    "isRead": true,
+    "reviewedBy": null,
+    "priority": "medium",
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "readAt": "2026-06-10T18:56:50.402Z",
+        "_id": "6a29b3725b5a69e777995d07"
+      }
+    ],
+    "createdAt": "2026-06-10T14:37:46.845Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a2978ee4fd659546cfb3e26",
+    "title": "📦 تربة جديدة مسجلة",
+    "message": "تم تسجيل تربة جديدة من امبابه بكمية 9 م³ إلى موقع مشروع مول وايت بالاس - رقم البون: 75812",
+    "type": "new_trip",
+    "targetRole": "all",
+    "isRead": true,
+    "reviewedBy": null,
+    "priority": "medium",
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "readAt": "2026-06-10T18:56:50.402Z",
+        "_id": "6a29b3725b5a69e777995d07"
+      }
+    ],
+    "createdAt": "2026-06-10T14:47:10.683Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a29793a4fd659546cfb3ea2",
+    "title": "📦 تربة جديدة مسجلة",
+    "message": "تم تسجيل تربة جديدة من امبابه بكمية 9 م³ إلى موقع مشروع مول وايت بالاس - رقم البون: 75013",
+    "type": "new_trip",
+    "targetRole": "all",
+    "isRead": true,
+    "reviewedBy": null,
+    "priority": "medium",
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "readAt": "2026-06-10T18:56:50.402Z",
+        "_id": "6a29b3725b5a69e777995d07"
+      }
+    ],
+    "createdAt": "2026-06-10T14:48:26.702Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a29797f4fd659546cfb3f0f",
+    "title": "📦 تربة جديدة مسجلة",
+    "message": "تم تسجيل تربة جديدة من امبابه بكمية 9 م³ إلى موقع مشروع مول وايت بالاس - رقم البون: 75014",
+    "type": "new_trip",
+    "targetRole": "all",
+    "isRead": true,
+    "reviewedBy": null,
+    "priority": "medium",
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "readAt": "2026-06-10T18:56:50.402Z",
+        "_id": "6a29b3725b5a69e777995d07"
+      }
+    ],
+    "createdAt": "2026-06-10T14:49:35.792Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a297a8c4fd659546cfb4063",
+    "title": "📦 تربة جديدة مسجلة",
+    "message": "تم تسجيل تربة جديدة من امبابه بكمية 9 م³ إلى موقع مشروع مول وايت بالاس - رقم البون: 75015",
+    "type": "new_trip",
+    "targetRole": "all",
+    "isRead": true,
+    "reviewedBy": null,
+    "priority": "medium",
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "readAt": "2026-06-10T18:56:50.402Z",
+        "_id": "6a29b3725b5a69e777995d07"
+      }
+    ],
+    "createdAt": "2026-06-10T14:54:04.054Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a297acf4fd659546cfb40d6",
+    "title": "📦 تربة جديدة مسجلة",
+    "message": "تم تسجيل تربة جديدة من امبابه بكمية 9 م³ إلى موقع مشروع مول وايت بالاس - رقم البون: 75017",
+    "type": "new_trip",
+    "targetRole": "all",
+    "isRead": true,
+    "reviewedBy": null,
+    "priority": "medium",
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "readAt": "2026-06-10T18:56:50.402Z",
+        "_id": "6a29b3725b5a69e777995d07"
+      }
+    ],
+    "createdAt": "2026-06-10T14:55:11.584Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a297c444fd659546cfb42c5",
+    "title": "📦 تربة جديدة مسجلة",
+    "message": "تم تسجيل تربة جديدة من امبابه بكمية 9 م³ إلى موقع مشروع مول وايت بالاس - رقم البون: 45045",
+    "type": "new_trip",
+    "targetRole": "all",
+    "isRead": true,
+    "reviewedBy": null,
+    "priority": "medium",
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "readAt": "2026-06-10T18:56:50.402Z",
+        "_id": "6a29b3725b5a69e777995d07"
+      }
+    ],
+    "createdAt": "2026-06-10T15:01:24.378Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a297e724fd659546cfb4697",
+    "title": "📦 تربة جديدة مسجلة",
+    "message": "تم تسجيل تربة جديدة من امبابه بكمية 9 م³ إلى موقع مشروع مول وايت بالاس - رقم البون: 75019",
+    "type": "new_trip",
+    "targetRole": "all",
+    "isRead": true,
+    "reviewedBy": null,
+    "priority": "medium",
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "readAt": "2026-06-10T18:56:50.402Z",
+        "_id": "6a29b3725b5a69e777995d07"
+      }
+    ],
+    "createdAt": "2026-06-10T15:10:42.641Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a297f8e4fd659546cfb48d4",
+    "title": "📦 تربة جديدة مسجلة",
+    "message": "تم تسجيل تربة جديدة من امبابه بكمية 9 م³ إلى موقع مشروع مول وايت بالاس - رقم البون: 75020",
+    "type": "new_trip",
+    "targetRole": "all",
+    "isRead": true,
+    "reviewedBy": null,
+    "priority": "medium",
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "_id": "6a2981b24fd659546cfb4c03",
+        "readAt": "2026-06-10T15:24:34.628Z"
+      }
+    ],
+    "createdAt": "2026-06-10T15:15:26.711Z",
+    "__v": 1
+  },
+  {
+    "_id": "6a2983374fd659546cfb5061",
+    "title": "📦 تربة جديدة مسجلة",
+    "message": "تم تسجيل تربة جديدة من امبابه بكمية 9 م³ إلى موقع مشروع مول وايت بالاس - رقم البون: 75021",
+    "type": "new_trip",
+    "targetRole": "all",
+    "isRead": true,
+    "reviewedBy": null,
+    "priority": "medium",
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "readAt": "2026-06-10T18:56:50.402Z",
+        "_id": "6a29b3725b5a69e777995d07"
+      }
+    ],
+    "createdAt": "2026-06-10T15:31:03.316Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a2989994fd659546cfb54ac",
+    "title": "📦 تربة جديدة مسجلة",
+    "message": "تم تسجيل تربة جديدة من امبابه بكمية 9 م³ إلى موقع مشروع مول وايت بالاس - رقم البون: 75022",
+    "type": "new_trip",
+    "targetRole": "all",
+    "isRead": true,
+    "reviewedBy": null,
+    "priority": "medium",
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "_id": "6a298a714fd659546cfb55e9",
+        "readAt": "2026-06-10T16:01:53.076Z"
+      }
+    ],
+    "createdAt": "2026-06-10T15:58:17.871Z",
+    "__v": 1
+  },
+  {
+    "_id": "6a298c3a4fd659546cfb5804",
+    "title": "📦 تربة جديدة مسجلة",
+    "message": "تم تسجيل تربة جديدة من امبابه بكمية 9 م³ إلى موقع مشروع مول وايت بالاس - رقم البون: 75023",
+    "type": "new_trip",
+    "targetRole": "all",
+    "isRead": true,
+    "reviewedBy": null,
+    "priority": "medium",
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "readAt": "2026-06-10T18:56:50.402Z",
+        "_id": "6a29b3725b5a69e777995d07"
+      }
+    ],
+    "createdAt": "2026-06-10T16:09:30.776Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a2993684fd659546cfb5c6f",
+    "title": "📦 تربة جديدة مسجلة",
+    "message": "تم تسجيل تربة جديدة من امبابه بكمية 9 م³ إلى موقع مشروع مول وايت بالاس - رقم البون: 75024",
+    "type": "new_trip",
+    "targetRole": "all",
+    "isRead": true,
+    "reviewedBy": null,
+    "priority": "medium",
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "readAt": "2026-06-10T18:56:50.402Z",
+        "_id": "6a29b3725b5a69e777995d07"
+      }
+    ],
+    "createdAt": "2026-06-10T16:40:08.763Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a29951d4fd659546cfb60c0",
+    "title": "📦 تربة جديدة مسجلة",
+    "message": "تم تسجيل تربة جديدة من امبابه بكمية 9 م³ إلى موقع مشروع مول وايت بالاس - رقم البون: 75025",
+    "type": "new_trip",
+    "targetRole": "all",
+    "isRead": true,
+    "reviewedBy": null,
+    "priority": "medium",
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "readAt": "2026-06-10T18:56:50.402Z",
+        "_id": "6a29b3725b5a69e777995d07"
+      }
+    ],
+    "createdAt": "2026-06-10T16:47:25.378Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a2996ee4fd659546cfb6176",
+    "title": "📦 تربة جديدة مسجلة",
+    "message": "تم تسجيل تربة جديدة من امبابه بكمية 9 م³ إلى موقع مشروع مول وايت بالاس - رقم البون: 75051",
+    "type": "new_trip",
+    "targetRole": "all",
+    "isRead": true,
+    "reviewedBy": null,
+    "priority": "medium",
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "readAt": "2026-06-10T18:56:50.402Z",
+        "_id": "6a29b3725b5a69e777995d07"
+      }
+    ],
+    "createdAt": "2026-06-10T16:55:10.878Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a2997794fd659546cfb6242",
+    "title": "📦 تربة جديدة مسجلة",
+    "message": "تم تسجيل تربة جديدة من امبابه بكمية 9 م³ إلى موقع الشركه المتحده للمقاولات - رقم البون: 75011",
+    "type": "new_trip",
+    "targetRole": "all",
+    "isRead": true,
+    "reviewedBy": null,
+    "priority": "medium",
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "readAt": "2026-06-10T18:56:50.402Z",
+        "_id": "6a29b3725b5a69e777995d07"
+      }
+    ],
+    "createdAt": "2026-06-10T16:57:29.318Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a2999024fd659546cfb64e9",
+    "title": "📦 تربة جديدة مسجلة",
+    "message": "تم تسجيل تربة جديدة من امبابه بكمية 9 م³ إلى موقع مشروع مول وايت بالاس - رقم البون: 75052",
+    "type": "new_trip",
+    "targetRole": "all",
+    "isRead": true,
+    "reviewedBy": null,
+    "priority": "medium",
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "readAt": "2026-06-10T18:56:50.402Z",
+        "_id": "6a29b3725b5a69e777995d07"
+      }
+    ],
+    "createdAt": "2026-06-10T17:04:02.299Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a299a914fd659546cfb6724",
+    "title": "📦 تربة جديدة مسجلة",
+    "message": "تم تسجيل تربة جديدة من امبابه بكمية 9 م³ إلى موقع الشركه المتحده للمقاولات - رقم البون: 75053",
+    "type": "new_trip",
+    "targetRole": "all",
+    "isRead": true,
+    "reviewedBy": null,
+    "priority": "medium",
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "readAt": "2026-06-10T18:56:50.402Z",
+        "_id": "6a29b3725b5a69e777995d07"
+      }
+    ],
+    "createdAt": "2026-06-10T17:10:41.078Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a299c6c4fd659546cfb6965",
+    "title": "📦 تربة جديدة مسجلة",
+    "message": "تم تسجيل تربة جديدة من امبابه بكمية 9 م³ إلى موقع مشروع مول وايت بالاس - رقم البون: 75054",
+    "type": "new_trip",
+    "targetRole": "all",
+    "isRead": true,
+    "reviewedBy": null,
+    "priority": "medium",
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "readAt": "2026-06-10T18:56:50.402Z",
+        "_id": "6a29b3725b5a69e777995d07"
+      }
+    ],
+    "createdAt": "2026-06-10T17:18:36.549Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a299e844fd659546cfb729c",
+    "title": "📦 تربة جديدة مسجلة",
+    "message": "تم تسجيل تربة جديدة من امبابه بكمية 9 م³ إلى موقع مشروع مول وايت بالاس - رقم البون: 75055",
+    "type": "new_trip",
+    "targetRole": "all",
+    "isRead": true,
+    "reviewedBy": null,
+    "priority": "medium",
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "readAt": "2026-06-10T18:56:50.402Z",
+        "_id": "6a29b3725b5a69e777995d07"
+      }
+    ],
+    "createdAt": "2026-06-10T17:27:32.854Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a29a0684fd659546cfb736c",
+    "title": "📦 تربة جديدة مسجلة",
+    "message": "تم تسجيل تربة جديدة من امبابه بكمية 9 م³ إلى موقع مشروع مول وايت بالاس - رقم البون: 75056",
+    "type": "new_trip",
+    "targetRole": "all",
+    "isRead": true,
+    "reviewedBy": null,
+    "priority": "medium",
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "readAt": "2026-06-10T18:56:50.402Z",
+        "_id": "6a29b3725b5a69e777995d07"
+      }
+    ],
+    "createdAt": "2026-06-10T17:35:36.157Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a29a2fa4fd659546cfb76be",
+    "title": "📦 تربة جديدة مسجلة",
+    "message": "تم تسجيل تربة جديدة من امبابه بكمية 9 م³ إلى موقع مشروع مول وايت بالاس - رقم البون: 75057",
+    "type": "new_trip",
+    "targetRole": "all",
+    "isRead": true,
+    "reviewedBy": null,
+    "priority": "medium",
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "readAt": "2026-06-10T18:56:50.402Z",
+        "_id": "6a29b3725b5a69e777995d07"
+      }
+    ],
+    "createdAt": "2026-06-10T17:46:34.973Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a29a67a4fd659546cfb790e",
+    "title": "📦 تربة جديدة مسجلة",
+    "message": "تم تسجيل تربة جديدة من امبابه بكمية 9 م³ إلى موقع مشروع مول وايت بالاس - رقم البون: 75058",
+    "type": "new_trip",
+    "targetRole": "all",
+    "isRead": true,
+    "reviewedBy": null,
+    "priority": "medium",
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "readAt": "2026-06-10T18:56:50.402Z",
+        "_id": "6a29b3725b5a69e777995d07"
+      }
+    ],
+    "createdAt": "2026-06-10T18:01:30.491Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a29a8204fd659546cfb7bde",
+    "title": "📦 تربة جديدة مسجلة",
+    "message": "تم تسجيل تربة جديدة من امبابه بكمية 9 م³ إلى موقع مشروع مول وايت بالاس - رقم البون: 75059",
+    "type": "new_trip",
+    "targetRole": "all",
+    "isRead": true,
+    "reviewedBy": null,
+    "priority": "medium",
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "readAt": "2026-06-10T18:56:50.402Z",
+        "_id": "6a29b3725b5a69e777995d07"
+      }
+    ],
+    "createdAt": "2026-06-10T18:08:32.415Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a29aa284fd659546cfb80ad",
+    "title": "📦 تربة جديدة مسجلة",
+    "message": "تم تسجيل تربة جديدة من امبابه بكمية 9 م³ إلى موقع مشروع مول وايت بالاس - رقم البون: 75060",
+    "type": "new_trip",
+    "targetRole": "all",
+    "isRead": true,
+    "reviewedBy": null,
+    "priority": "medium",
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "readAt": "2026-06-10T18:56:50.402Z",
+        "_id": "6a29b3725b5a69e777995d07"
+      }
+    ],
+    "createdAt": "2026-06-10T18:17:12.716Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a29ac795b5a69e7779944c8",
+    "title": "📦 تربة جديدة مسجلة",
+    "message": "تم تسجيل تربة جديدة من امبابه بكمية 9 م³ إلى موقع مشروع مول وايت بالاس - رقم البون: 75061",
+    "type": "new_trip",
+    "targetRole": "all",
+    "isRead": true,
+    "reviewedBy": null,
+    "priority": "medium",
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "readAt": "2026-06-10T18:56:50.402Z",
+        "_id": "6a29b3725b5a69e777995d07"
+      }
+    ],
+    "createdAt": "2026-06-10T18:27:05.740Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a29aea15b5a69e777994794",
+    "title": "📦 تربة جديدة مسجلة",
+    "message": "تم تسجيل تربة جديدة من امبابه بكمية 9 م³ إلى موقع مشروع مول وايت بالاس - رقم البون: 75062",
+    "type": "new_trip",
+    "targetRole": "all",
+    "isRead": true,
+    "reviewedBy": null,
+    "priority": "medium",
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "readAt": "2026-06-10T18:56:50.402Z",
+        "_id": "6a29b3725b5a69e777995d07"
+      }
+    ],
+    "createdAt": "2026-06-10T18:36:17.869Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a29b1415b5a69e7779955e6",
+    "title": "📦 تربة جديدة مسجلة",
+    "message": "تم تسجيل تربة جديدة من امبابه بكمية 9 م³ إلى موقع مشروع مول وايت بالاس - رقم البون: 75063",
+    "type": "new_trip",
+    "targetRole": "all",
+    "isRead": true,
+    "reviewedBy": null,
+    "priority": "medium",
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "readAt": "2026-06-10T18:56:50.402Z",
+        "_id": "6a29b3725b5a69e777995d07"
+      }
+    ],
+    "createdAt": "2026-06-10T18:47:29.442Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a29b3eb5b5a69e77799634f",
+    "title": "📦 تربة جديدة مسجلة",
+    "message": "تم تسجيل تربة جديدة من امبابه بكمية 9 م³ إلى موقع الشركه المتحده للمقاولات - رقم البون: 75064",
+    "type": "new_trip",
+    "targetRole": "all",
+    "isRead": true,
+    "reviewedBy": null,
+    "priority": "medium",
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "_id": "6a29b4435b5a69e777996a79",
+        "readAt": "2026-06-10T19:00:19.245Z"
+      }
+    ],
+    "createdAt": "2026-06-10T18:58:51.852Z",
+    "__v": 1
+  },
+  {
+    "_id": "6a29b4765b5a69e777996d25",
+    "title": "✅ تمت مراجعة التربة",
+    "message": "تمت مراجعة التربة رقم 99634c بواسطة مدير النظام - رقم البون: 75064",
+    "type": "trip_reviewed",
+    "targetRole": "all",
+    "isRead": true,
+    "reviewedBy": "69e8a53974875d363282827e",
+    "priority": "medium",
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "readAt": "2026-06-10T19:04:06.163Z",
+        "_id": "6a29b5265b5a69e7779977f8"
+      }
+    ],
+    "createdAt": "2026-06-10T19:01:10.052Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a29b4785b5a69e777996d67",
+    "title": "✅ تمت مراجعة التربة",
+    "message": "تمت مراجعة التربة رقم 9955e3 بواسطة مدير النظام - رقم البون: 75063",
+    "type": "trip_reviewed",
+    "targetRole": "all",
+    "isRead": true,
+    "reviewedBy": "69e8a53974875d363282827e",
+    "priority": "medium",
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "readAt": "2026-06-10T19:04:06.163Z",
+        "_id": "6a29b5265b5a69e7779977f8"
+      }
+    ],
+    "createdAt": "2026-06-10T19:01:12.654Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a29b47b5b5a69e777996da9",
+    "title": "✅ تمت مراجعة التربة",
+    "message": "تمت مراجعة التربة رقم 99478f بواسطة مدير النظام - رقم البون: 75062",
+    "type": "trip_reviewed",
+    "targetRole": "all",
+    "isRead": true,
+    "reviewedBy": "69e8a53974875d363282827e",
+    "priority": "medium",
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "readAt": "2026-06-10T19:04:06.163Z",
+        "_id": "6a29b5265b5a69e7779977f8"
+      }
+    ],
+    "createdAt": "2026-06-10T19:01:15.021Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a29b47d5b5a69e777996e1e",
+    "title": "✅ تمت مراجعة التربة",
+    "message": "تمت مراجعة التربة رقم 9944c5 بواسطة مدير النظام - رقم البون: 75061",
+    "type": "trip_reviewed",
+    "targetRole": "all",
+    "isRead": true,
+    "reviewedBy": "69e8a53974875d363282827e",
+    "priority": "medium",
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "readAt": "2026-06-10T19:04:06.163Z",
+        "_id": "6a29b5265b5a69e7779977f8"
+      }
+    ],
+    "createdAt": "2026-06-10T19:01:17.068Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a29b4815b5a69e777996e6b",
+    "title": "✅ تمت مراجعة التربة",
+    "message": "تمت مراجعة التربة رقم fb3c6f بواسطة مدير النظام - رقم البون: 75016",
+    "type": "trip_reviewed",
+    "targetRole": "all",
+    "isRead": true,
+    "reviewedBy": "69e8a53974875d363282827e",
+    "priority": "medium",
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "readAt": "2026-06-10T19:04:06.163Z",
+        "_id": "6a29b5265b5a69e7779977f8"
+      }
+    ],
+    "createdAt": "2026-06-10T19:01:21.610Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a29b4835b5a69e777996eab",
+    "title": "✅ تمت مراجعة التربة",
+    "message": "تمت مراجعة التربة رقم fb3e23 بواسطة مدير النظام - رقم البون: 75812",
+    "type": "trip_reviewed",
+    "targetRole": "all",
+    "isRead": true,
+    "reviewedBy": "69e8a53974875d363282827e",
+    "priority": "medium",
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "readAt": "2026-06-10T19:04:06.163Z",
+        "_id": "6a29b5265b5a69e7779977f8"
+      }
+    ],
+    "createdAt": "2026-06-10T19:01:23.593Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a29b4855b5a69e777996eea",
+    "title": "✅ تمت مراجعة التربة",
+    "message": "تمت مراجعة التربة رقم fb3e9f بواسطة مدير النظام - رقم البون: 75013",
+    "type": "trip_reviewed",
+    "targetRole": "all",
+    "isRead": true,
+    "reviewedBy": "69e8a53974875d363282827e",
+    "priority": "medium",
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "readAt": "2026-06-10T19:04:06.163Z",
+        "_id": "6a29b5265b5a69e7779977f8"
+      }
+    ],
+    "createdAt": "2026-06-10T19:01:25.721Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a29b4875b5a69e777996f5d",
+    "title": "✅ تمت مراجعة التربة",
+    "message": "تمت مراجعة التربة رقم fb3f0c بواسطة مدير النظام - رقم البون: 75014",
+    "type": "trip_reviewed",
+    "targetRole": "all",
+    "isRead": true,
+    "reviewedBy": "69e8a53974875d363282827e",
+    "priority": "medium",
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "readAt": "2026-06-10T19:04:06.163Z",
+        "_id": "6a29b5265b5a69e7779977f8"
+      }
+    ],
+    "createdAt": "2026-06-10T19:01:27.641Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a29b4905b5a69e777996ff4",
+    "title": "✅ تمت مراجعة التربة",
+    "message": "تمت مراجعة التربة رقم fb4060 بواسطة مدير النظام - رقم البون: 75015",
+    "type": "trip_reviewed",
+    "targetRole": "all",
+    "isRead": true,
+    "reviewedBy": "69e8a53974875d363282827e",
+    "priority": "medium",
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "readAt": "2026-06-10T19:04:06.163Z",
+        "_id": "6a29b5265b5a69e7779977f8"
+      }
+    ],
+    "createdAt": "2026-06-10T19:01:36.196Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a29b4975b5a69e777997047",
+    "title": "✅ تمت مراجعة التربة",
+    "message": "تمت مراجعة التربة رقم fb40d3 بواسطة مدير النظام - رقم البون: 75017",
+    "type": "trip_reviewed",
+    "targetRole": "all",
+    "isRead": true,
+    "reviewedBy": "69e8a53974875d363282827e",
+    "priority": "medium",
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "readAt": "2026-06-10T19:04:06.163Z",
+        "_id": "6a29b5265b5a69e7779977f8"
+      }
+    ],
+    "createdAt": "2026-06-10T19:01:43.214Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a29b49a5b5a69e7779970ae",
+    "title": "✅ تمت مراجعة التربة",
+    "message": "تمت مراجعة التربة رقم fb42c2 بواسطة مدير النظام - رقم البون: 75018",
+    "type": "trip_reviewed",
+    "targetRole": "all",
+    "isRead": true,
+    "reviewedBy": "69e8a53974875d363282827e",
+    "priority": "medium",
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "readAt": "2026-06-10T19:04:06.163Z",
+        "_id": "6a29b5265b5a69e7779977f8"
+      }
+    ],
+    "createdAt": "2026-06-10T19:01:46.258Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a29b49c5b5a69e7779970f1",
+    "title": "✅ تمت مراجعة التربة",
+    "message": "تمت مراجعة التربة رقم fb4694 بواسطة مدير النظام - رقم البون: 75019",
+    "type": "trip_reviewed",
+    "targetRole": "all",
+    "isRead": true,
+    "reviewedBy": "69e8a53974875d363282827e",
+    "priority": "medium",
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "readAt": "2026-06-10T19:04:06.163Z",
+        "_id": "6a29b5265b5a69e7779977f8"
+      }
+    ],
+    "createdAt": "2026-06-10T19:01:48.921Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a29b49f5b5a69e77799712f",
+    "title": "✅ تمت مراجعة التربة",
+    "message": "تمت مراجعة التربة رقم fb48d1 بواسطة مدير النظام - رقم البون: 75020",
+    "type": "trip_reviewed",
+    "targetRole": "all",
+    "isRead": true,
+    "reviewedBy": "69e8a53974875d363282827e",
+    "priority": "medium",
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "readAt": "2026-06-10T19:04:06.163Z",
+        "_id": "6a29b5265b5a69e7779977f8"
+      }
+    ],
+    "createdAt": "2026-06-10T19:01:51.700Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a29b4a15b5a69e77799716d",
+    "title": "✅ تمت مراجعة التربة",
+    "message": "تمت مراجعة التربة رقم fb505e بواسطة مدير النظام - رقم البون: 75021",
+    "type": "trip_reviewed",
+    "targetRole": "all",
+    "isRead": true,
+    "reviewedBy": "69e8a53974875d363282827e",
+    "priority": "medium",
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "readAt": "2026-06-10T19:04:06.163Z",
+        "_id": "6a29b5265b5a69e7779977f8"
+      }
+    ],
+    "createdAt": "2026-06-10T19:01:53.802Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a29b4a35b5a69e7779971a4",
+    "title": "✅ تمت مراجعة التربة",
+    "message": "تمت مراجعة التربة رقم fb54a9 بواسطة مدير النظام - رقم البون: 75022",
+    "type": "trip_reviewed",
+    "targetRole": "all",
+    "isRead": true,
+    "reviewedBy": "69e8a53974875d363282827e",
+    "priority": "medium",
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "readAt": "2026-06-10T19:04:06.163Z",
+        "_id": "6a29b5265b5a69e7779977f8"
+      }
+    ],
+    "createdAt": "2026-06-10T19:01:55.862Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a29b4a65b5a69e77799720e",
+    "title": "✅ تمت مراجعة التربة",
+    "message": "تمت مراجعة التربة رقم fb5801 بواسطة مدير النظام - رقم البون: 75023",
+    "type": "trip_reviewed",
+    "targetRole": "all",
+    "isRead": true,
+    "reviewedBy": "69e8a53974875d363282827e",
+    "priority": "medium",
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "readAt": "2026-06-10T19:04:06.163Z",
+        "_id": "6a29b5265b5a69e7779977f8"
+      }
+    ],
+    "createdAt": "2026-06-10T19:01:58.632Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a29b4a85b5a69e777997243",
+    "title": "✅ تمت مراجعة التربة",
+    "message": "تمت مراجعة التربة رقم fb5c6c بواسطة مدير النظام - رقم البون: 75024",
+    "type": "trip_reviewed",
+    "targetRole": "all",
+    "isRead": true,
+    "reviewedBy": "69e8a53974875d363282827e",
+    "priority": "medium",
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "readAt": "2026-06-10T19:04:06.163Z",
+        "_id": "6a29b5265b5a69e7779977f8"
+      }
+    ],
+    "createdAt": "2026-06-10T19:02:00.721Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a29b4d95b5a69e7779973aa",
+    "title": "✅ تمت مراجعة التربة",
+    "message": "تمت مراجعة التربة رقم fb6173 بواسطة مدير النظام - رقم البون: 75051",
+    "type": "trip_reviewed",
+    "targetRole": "all",
+    "isRead": true,
+    "reviewedBy": "69e8a53974875d363282827e",
+    "priority": "medium",
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "readAt": "2026-06-10T19:04:06.163Z",
+        "_id": "6a29b5265b5a69e7779977f8"
+      }
+    ],
+    "createdAt": "2026-06-10T19:02:49.853Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a29b4db5b5a69e7779973d7",
+    "title": "✅ تمت مراجعة التربة",
+    "message": "تمت مراجعة التربة رقم fb60bd بواسطة مدير النظام - رقم البون: 75025",
+    "type": "trip_reviewed",
+    "targetRole": "all",
+    "isRead": true,
+    "reviewedBy": "69e8a53974875d363282827e",
+    "priority": "medium",
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "readAt": "2026-06-10T19:04:06.163Z",
+        "_id": "6a29b5265b5a69e7779977f8"
+      }
+    ],
+    "createdAt": "2026-06-10T19:02:51.888Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a29b4de5b5a69e77799740f",
+    "title": "✅ تمت مراجعة التربة",
+    "message": "تمت مراجعة التربة رقم fb623f بواسطة مدير النظام - رقم البون: 75011",
+    "type": "trip_reviewed",
+    "targetRole": "all",
+    "isRead": true,
+    "reviewedBy": "69e8a53974875d363282827e",
+    "priority": "medium",
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "readAt": "2026-06-10T19:04:06.163Z",
+        "_id": "6a29b5265b5a69e7779977f8"
+      }
+    ],
+    "createdAt": "2026-06-10T19:02:54.115Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a29b4e05b5a69e777997462",
+    "title": "✅ تمت مراجعة التربة",
+    "message": "تمت مراجعة التربة رقم fb64e6 بواسطة مدير النظام - رقم البون: 75052",
+    "type": "trip_reviewed",
+    "targetRole": "all",
+    "isRead": true,
+    "reviewedBy": "69e8a53974875d363282827e",
+    "priority": "medium",
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "readAt": "2026-06-10T19:04:06.163Z",
+        "_id": "6a29b5265b5a69e7779977f8"
+      }
+    ],
+    "createdAt": "2026-06-10T19:02:56.118Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a29b4e25b5a69e777997498",
+    "title": "✅ تمت مراجعة التربة",
+    "message": "تمت مراجعة التربة رقم fb6721 بواسطة مدير النظام - رقم البون: 75053",
+    "type": "trip_reviewed",
+    "targetRole": "all",
+    "isRead": true,
+    "reviewedBy": "69e8a53974875d363282827e",
+    "priority": "medium",
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "readAt": "2026-06-10T19:04:06.163Z",
+        "_id": "6a29b5265b5a69e7779977f8"
+      }
+    ],
+    "createdAt": "2026-06-10T19:02:58.640Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a29b4ee5b5a69e777997527",
+    "title": "✅ تمت مراجعة التربة",
+    "message": "تمت مراجعة التربة رقم fb6962 بواسطة مدير النظام - رقم البون: 75054",
+    "type": "trip_reviewed",
+    "targetRole": "all",
+    "isRead": true,
+    "reviewedBy": "69e8a53974875d363282827e",
+    "priority": "medium",
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "readAt": "2026-06-10T19:04:06.163Z",
+        "_id": "6a29b5265b5a69e7779977f8"
+      }
+    ],
+    "createdAt": "2026-06-10T19:03:10.401Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a29b4f05b5a69e77799754f",
+    "title": "✅ تمت مراجعة التربة",
+    "message": "تمت مراجعة التربة رقم fb7299 بواسطة مدير النظام - رقم البون: 75055",
+    "type": "trip_reviewed",
+    "targetRole": "all",
+    "isRead": true,
+    "reviewedBy": "69e8a53974875d363282827e",
+    "priority": "medium",
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "readAt": "2026-06-10T19:04:06.163Z",
+        "_id": "6a29b5265b5a69e7779977f8"
+      }
+    ],
+    "createdAt": "2026-06-10T19:03:12.296Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a29b4f25b5a69e777997582",
+    "title": "✅ تمت مراجعة التربة",
+    "message": "تمت مراجعة التربة رقم fb7369 بواسطة مدير النظام - رقم البون: 75056",
+    "type": "trip_reviewed",
+    "targetRole": "all",
+    "isRead": true,
+    "reviewedBy": "69e8a53974875d363282827e",
+    "priority": "medium",
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "readAt": "2026-06-10T19:04:06.163Z",
+        "_id": "6a29b5265b5a69e7779977f8"
+      }
+    ],
+    "createdAt": "2026-06-10T19:03:14.801Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a29b4f45b5a69e7779975cb",
+    "title": "✅ تمت مراجعة التربة",
+    "message": "تمت مراجعة التربة رقم fb76bb بواسطة مدير النظام - رقم البون: 75057",
+    "type": "trip_reviewed",
+    "targetRole": "all",
+    "isRead": true,
+    "reviewedBy": "69e8a53974875d363282827e",
+    "priority": "medium",
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "readAt": "2026-06-10T19:04:06.163Z",
+        "_id": "6a29b5265b5a69e7779977f8"
+      }
+    ],
+    "createdAt": "2026-06-10T19:03:16.596Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a29b50b5b5a69e777997686",
+    "title": "✅ تمت مراجعة التربة",
+    "message": "تمت مراجعة التربة رقم fb790b بواسطة مدير النظام - رقم البون: 75058",
+    "type": "trip_reviewed",
+    "targetRole": "all",
+    "isRead": true,
+    "reviewedBy": "69e8a53974875d363282827e",
+    "priority": "medium",
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "readAt": "2026-06-10T19:04:06.163Z",
+        "_id": "6a29b5265b5a69e7779977f8"
+      }
+    ],
+    "createdAt": "2026-06-10T19:03:39.260Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a29b50e5b5a69e7779976d7",
+    "title": "✅ تمت مراجعة التربة",
+    "message": "تمت مراجعة التربة رقم fb7bdb بواسطة مدير النظام - رقم البون: 75059",
+    "type": "trip_reviewed",
+    "targetRole": "all",
+    "isRead": true,
+    "reviewedBy": "69e8a53974875d363282827e",
+    "priority": "medium",
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "readAt": "2026-06-10T19:04:06.163Z",
+        "_id": "6a29b5265b5a69e7779977f8"
+      }
+    ],
+    "createdAt": "2026-06-10T19:03:42.967Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a29b5115b5a69e777997700",
+    "title": "✅ تمت مراجعة التربة",
+    "message": "تمت مراجعة التربة رقم fb80aa بواسطة مدير النظام - رقم البون: 75060",
+    "type": "trip_reviewed",
+    "targetRole": "all",
+    "isRead": true,
+    "reviewedBy": "69e8a53974875d363282827e",
+    "priority": "medium",
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "readAt": "2026-06-10T19:04:06.163Z",
+        "_id": "6a29b5265b5a69e7779977f8"
+      }
+    ],
+    "createdAt": "2026-06-10T19:03:45.978Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a29b6c95b5a69e7779983f7",
+    "title": "📦 تربة جديدة مسجلة",
+    "message": "تم تسجيل تربة جديدة من امبابه بكمية 9 م³ إلى موقع مشروع مول وايت بالاس - رقم البون: 75065",
+    "type": "new_trip",
+    "targetRole": "all",
+    "isRead": false,
+    "reviewedBy": null,
+    "priority": "medium",
+    "readBy": [],
+    "createdAt": "2026-06-10T19:11:05.620Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a29b93a5b5a69e77799930f",
+    "title": "📦 تربة جديدة مسجلة",
+    "message": "تم تسجيل تربة جديدة من امبابه بكمية 9 م³ إلى موقع مشروع مول وايت بالاس - رقم البون: 75066",
+    "type": "new_trip",
+    "targetRole": "all",
+    "isRead": false,
+    "reviewedBy": null,
+    "priority": "medium",
+    "readBy": [],
+    "createdAt": "2026-06-10T19:21:30.270Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a29bbd05b5a69e777999837",
+    "title": "📦 تربة جديدة مسجلة",
+    "message": "تم تسجيل تربة جديدة من امبابه بكمية 9 م³ إلى موقع مشروع مول وايت بالاس - رقم البون: 75067",
+    "type": "new_trip",
+    "targetRole": "all",
+    "isRead": false,
+    "reviewedBy": null,
+    "priority": "medium",
+    "readBy": [],
+    "createdAt": "2026-06-10T19:32:32.694Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a29bc7a48b4c00907a0960e",
+    "title": "✅ تمت مراجعة التربة",
+    "message": "تمت مراجعة التربة رقم 999834 بواسطة مدير النظام - رقم البون: 75067",
+    "type": "trip_reviewed",
+    "targetRole": "all",
+    "isRead": false,
+    "reviewedBy": "69e8a53974875d363282827e",
+    "priority": "medium",
+    "readBy": [],
+    "createdAt": "2026-06-10T19:35:22.742Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a29bc8048b4c00907a09655",
+    "title": "✅ تمت مراجعة التربة",
+    "message": "تمت مراجعة التربة رقم 99930c بواسطة مدير النظام - رقم البون: 75066",
+    "type": "trip_reviewed",
+    "targetRole": "all",
+    "isRead": false,
+    "reviewedBy": "69e8a53974875d363282827e",
+    "priority": "medium",
+    "readBy": [],
+    "createdAt": "2026-06-10T19:35:28.076Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a29bc8b48b4c00907a096d2",
+    "title": "✅ تمت مراجعة التربة",
+    "message": "تمت مراجعة التربة رقم 9983f4 بواسطة مدير النظام - رقم البون: 75065",
+    "type": "trip_reviewed",
+    "targetRole": "all",
+    "isRead": false,
+    "reviewedBy": "69e8a53974875d363282827e",
+    "priority": "medium",
+    "readBy": [],
+    "createdAt": "2026-06-10T19:35:39.404Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a29bd7048b4c00907a09bd0",
+    "title": "📦 تربة جديدة مسجلة",
+    "message": "تم تسجيل تربة جديدة من امبابه بكمية 9 م³ إلى موقع مشروع مول وايت بالاس - رقم البون: 75068",
+    "type": "new_trip",
+    "targetRole": "all",
+    "isRead": false,
+    "reviewedBy": null,
+    "priority": "medium",
+    "readBy": [],
+    "createdAt": "2026-06-10T19:39:28.072Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a29c0e148b4c00907a0a9bd",
+    "title": "✅ تمت مراجعة التربة",
+    "message": "تمت مراجعة التربة رقم a09bcd بواسطة مدير النظام - رقم البون: 75068",
+    "type": "trip_reviewed",
+    "targetRole": "all",
+    "isRead": false,
+    "reviewedBy": "69e8a53974875d363282827e",
+    "priority": "medium",
+    "readBy": [],
+    "createdAt": "2026-06-10T19:54:09.041Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a29c2f748b4c00907a0b2c7",
+    "title": "📦 تربة جديدة مسجلة",
+    "message": "تم تسجيل تربة جديدة من امبابه بكمية 9 م³ إلى موقع مشروع مول وايت بالاس - رقم البون: 75070",
+    "type": "new_trip",
+    "targetRole": "all",
+    "isRead": false,
+    "reviewedBy": null,
+    "priority": "medium",
+    "readBy": [],
+    "createdAt": "2026-06-10T20:03:03.846Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a29c36848b4c00907a0b69b",
+    "title": "📦 تربة جديدة مسجلة",
+    "message": "تم تسجيل تربة جديدة من امبابه بكمية 9 م³ إلى موقع مشروع مول وايت بالاس - رقم البون: 75069",
+    "type": "new_trip",
+    "targetRole": "all",
+    "isRead": false,
+    "reviewedBy": null,
+    "priority": "medium",
+    "readBy": [],
+    "createdAt": "2026-06-10T20:04:56.500Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a29c44448b4c00907a0b9d8",
+    "title": "📦 تربة جديدة مسجلة",
+    "message": "تم تسجيل تربة جديدة من امبابه بكمية 9 م³ إلى موقع مشروع مول وايت بالاس - رقم البون: 75071",
+    "type": "new_trip",
+    "targetRole": "all",
+    "isRead": false,
+    "reviewedBy": null,
+    "priority": "medium",
+    "readBy": [],
+    "createdAt": "2026-06-10T20:08:36.109Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a29c74948b4c00907a0c7fa",
+    "title": "📦 تربة جديدة مسجلة",
+    "message": "تم تسجيل تربة جديدة من امبابه بكمية 9 م³ إلى موقع مشروع مول وايت بالاس - رقم البون: 75072",
+    "type": "new_trip",
+    "targetRole": "all",
+    "isRead": false,
+    "reviewedBy": null,
+    "priority": "medium",
+    "readBy": [],
+    "createdAt": "2026-06-10T20:21:29.250Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a29c8e948b4c00907a0cda7",
+    "title": "📦 تربة جديدة مسجلة",
+    "message": "تم تسجيل تربة جديدة من امبابه بكمية 9 م³ إلى موقع مشروع مول وايت بالاس - رقم البون: 75073",
+    "type": "new_trip",
+    "targetRole": "all",
+    "isRead": false,
+    "reviewedBy": null,
+    "priority": "medium",
+    "readBy": [],
+    "createdAt": "2026-06-10T20:28:25.389Z",
+    "__v": 0
+  }
+]

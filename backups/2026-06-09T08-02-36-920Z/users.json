@@ -1,0 +1,14 @@
+[
+  {
+    "_id": "69e8a53974875d363282827e",
+    "email": "admin@nilemix.com",
+    "password": "$2a$10$INuEhdqdbzcyhovpWqEPI.pwZNLDcl3kGLIpUrVBrTKTTIPptmYEi",
+    "role": "admin",
+    "name": "مدير النظام",
+    "isActive": true,
+    "lastLogin": "2026-06-09T07:41:28.386Z",
+    "createdAt": "2026-06-09T07:06:12.263Z",
+    "updatedAt": "2026-06-09T07:41:28.386Z",
+    "__v": 0
+  }
+]

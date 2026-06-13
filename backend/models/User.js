@@ -20,15 +20,15 @@ const userSchema = new mongoose.Schema({
     minlength: [6, 'كلمة المرور يجب أن تكون 6 أحرف على الأقل']
   },
 
+// models/User.js - الجزء المعدل من role enum
   role: {
     type: String,
     enum: {
-      values: ['admin', 'gps', 'employee', 'user'],
-      message: 'الدور يجب أن يكون واحد من: admin, gps, employee, user'
+      values: ['admin', 'gps', 'station_manager', 'employee', 'user'],
+      message: 'الدور يجب أن يكون واحد من: admin, gps, station_manager, employee, user'
     },
     default: 'employee'
   },
-
   name: {
     type: String,
     required: [true, 'الاسم مطلوب'],

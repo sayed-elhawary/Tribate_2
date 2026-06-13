@@ -6,7 +6,7 @@
 // ========================================
 const API_BASE_URL = process.env.REACT_APP_API_URL 
   ? `${process.env.REACT_APP_API_URL}/api`
-  : 'http://192.168.1.172:5000/api';
+  : 'http://153.92.223.129:5001/api';
 
 // دالة للحصول على التوكن
 const getToken = () => {

@@ -12,8 +12,9 @@ const convertToArabicNumbers = (text) => {
   return text.replace(/[0-9]/g, (digit) => arabicNumbers[digit]);
 };
 
-// ─── دالة لمعالجة وتحويل الأرقام في العقد النصية ───────────────────────────
-const convertNumbersInNode = (node) => {
+// ─── دالة لمعالجة وتحويل الأرقام في العقد النصية (اختياري) ───────────────────
+const convertNumbersInNode = (node, shouldConvert) => {
+  if (!shouldConvert) return;
   if (node.nodeType === Node.TEXT_NODE) {
     if (node.textContent && /[0-9]/.test(node.textContent)) {
       const converted = convertToArabicNumbers(node.textContent);
@@ -22,7 +23,7 @@ const convertNumbersInNode = (node) => {
       }
     }
   } else if (node.nodeType === Node.ELEMENT_NODE && !['SCRIPT', 'STYLE', 'INPUT', 'TEXTAREA'].includes(node.tagName)) {
-    node.childNodes.forEach(convertNumbersInNode);
+    node.childNodes.forEach(child => convertNumbersInNode(child, shouldConvert));
   }
 };
 
@@ -753,6 +754,8 @@ export default function DocumentEditor() {
   const [showPrintOptions, setShowPrintOptions] = useState(false);
   const [undoStack, setUndoStack] = useState([]);
   const [redoStack, setRedoStack] = useState([]);
+  // ✅ إضافة حالة لتفعيل/إلغاء تحويل الأرقام
+  const [convertNumbers, setConvertNumbers] = useState(false);
   const autoSaveTimer = useRef(null);
   const editorRef = useRef(null);
   const savedRange = useRef(null);
@@ -771,8 +774,10 @@ export default function DocumentEditor() {
     }
   }, [token, isAuthenticated, navigate]);
 
-  // ─── معالجة الأرقام عند الإدخال في المحرر ─────────────────────────────
+  // ─── معالجة الأرقام عند الإدخال في المحرر (فقط إذا كان التحويل مفعلاً) ──
   const handleInputAndConvertNumbers = useCallback((targetNode) => {
+    if (!convertNumbers) return; // ✅ فقط إذا كان التحويل مفعلاً
+    
     if (targetNode.nodeType === Node.TEXT_NODE) {
       if (targetNode.textContent && /[0-9]/.test(targetNode.textContent)) {
         const converted = convertToArabicNumbers(targetNode.textContent);
@@ -783,7 +788,19 @@ export default function DocumentEditor() {
     } else if (targetNode.nodeType === Node.ELEMENT_NODE) {
       targetNode.childNodes.forEach(handleInputAndConvertNumbers);
     }
-  }, []);
+  }, [convertNumbers]);
+
+  // ─── معالج الكتابة المباشرة (قبل إدخال الحرف) ─────────────────────────
+  const handleBeforeInput = useCallback((e) => {
+    if (!convertNumbers) return; // ✅ فقط إذا كان التحويل مفعلاً
+    
+    const data = e.data;
+    if (data && /[0-9]/.test(data)) {
+      e.preventDefault();
+      const converted = convertToArabicNumbers(data);
+      document.execCommand('insertText', false, converted);
+    }
+  }, [convertNumbers]);
 
   // ─── مراقبة أحداث الإدخال في المحرر الرئيسي ───────────────────────────
   useEffect(() => {
@@ -792,29 +809,20 @@ export default function DocumentEditor() {
 
     const onInput = (e) => {
       const target = e.target;
-      if (target) {
+      if (target && convertNumbers) {
         handleInputAndConvertNumbers(target);
       }
       updateCounts();
     };
 
-    const onBeforeInput = (e) => {
-      const data = e.data;
-      if (data && /[0-9]/.test(data)) {
-        e.preventDefault();
-        const converted = convertToArabicNumbers(data);
-        document.execCommand('insertText', false, converted);
-      }
-    };
-
     editor.addEventListener('input', onInput);
-    editor.addEventListener('beforeinput', onBeforeInput);
+    editor.addEventListener('beforeinput', handleBeforeInput);
     
     return () => {
       editor.removeEventListener('input', onInput);
-      editor.removeEventListener('beforeinput', onBeforeInput);
+      editor.removeEventListener('beforeinput', handleBeforeInput);
     };
-  }, [handleInputAndConvertNumbers]);
+  }, [handleInputAndConvertNumbers, handleBeforeInput, convertNumbers]);
 
   const updateCounts = useCallback(() => {
     const txt = editorRef.current?.innerText || '';
@@ -922,8 +930,9 @@ export default function DocumentEditor() {
     el.contentEditable = true; el.spellcheck = false; el.innerHTML = '<br>'; el.tabIndex = 0;
     el.style.cssText = `border:1.5px solid #666666;padding:9px 13px;text-align:center;min-width:${colW}px;width:${colW}px;font-family:'Cairo',sans-serif;font-size:14px;vertical-align:middle;position:relative;outline:none;user-select:text;pointer-events:auto;cursor:text;transition:background .1s;${tag === 'th' ? 'background:#f0f0f0;color:#000000;font-weight:700;' : 'background:#ffffff;color:#000000;'}`;
     
-    // معالجة الأرقام في الخلية
+    // معالجة الأرقام في الخلية (فقط إذا كان التحويل مفعلاً)
     const handleCellBeforeInput = (e) => {
+      if (!convertNumbers) return;
       const data = e.data;
       if (data && /[0-9]/.test(data)) {
         e.preventDefault();
@@ -932,7 +941,9 @@ export default function DocumentEditor() {
     };
     
     const handleCellInput = (e) => {
-      handleInputAndConvertNumbers(e.target);
+      if (convertNumbers) {
+        handleInputAndConvertNumbers(e.target);
+      }
     };
     
     el.addEventListener('beforeinput', handleCellBeforeInput);
@@ -966,7 +977,7 @@ export default function DocumentEditor() {
       });
     }
     return el;
-  }, [handleInputAndConvertNumbers]);
+  }, [handleInputAndConvertNumbers, convertNumbers]);
 
   const makeCell = makeEditorCell;
 
@@ -1584,6 +1595,11 @@ body{margin:0;background:var(--bg)}
 .tb-select:focus{border-color:var(--brand);box-shadow:0 0 0 2px rgba(16,185,129,.15)}
 .tb-color{width:26px;height:26px;border:1.5px solid var(--border);border-radius:6px;padding:2px;cursor:pointer;background:none;transition:border-color .15s;}
 .tb-color:hover{border-color:var(--brand)}
+/* ✅ زر تبديل تحويل الأرقام */
+.tb-toggle-btn{background:var(--surface2);border:1.5px solid var(--border);border-radius:6px;padding:0 10px;height:28px;font-family:'Cairo',sans-serif;font-size:12px;font-weight:700;color:#374151;cursor:pointer;display:flex;align-items:center;gap:6px;transition:all .15s;}
+.tb-toggle-btn.active{background:#10b981;border-color:#059669;color:#fff;}
+.tb-toggle-btn.active:hover{background:#059669;}
+.tb-toggle-btn:hover:not(.active){background:#d1fae5;border-color:#10b981;}
 .de-wrap{margin:0 auto 60px;background:var(--surface);border:1px solid var(--border);border-top:none;border-radius:0 0 var(--radius-lg) var(--radius-lg);box-shadow:var(--shadow-md);min-height:700px;transition:max-width .3s ease;overflow-x:auto;}
 .de-editor{min-height:700px;padding:52px 64px;outline:none;font-family:'Cairo',sans-serif;font-size:16px;line-height:2;color:#111;direction:rtl;text-align:right;word-break:break-word;overflow-wrap:break-word;}
 .de-editor:empty::before{content:'ابدأ الكتابة هنا...';color:#cbd5e1;pointer-events:none;font-style:italic;}
@@ -1739,6 +1755,17 @@ th[draggable="true"]:active{cursor:grabbing}
           <button className="tb-btn" title="مسح التنسيق" onMouseDown={e => { e.preventDefault(); execCmd('removeFormat'); }}>✕</button>
           <button className="tb-btn" title="تراجع" onMouseDown={e => { e.preventDefault(); undoAction(); }}>↩</button>
           <button className="tb-btn" title="إعادة" onMouseDown={e => { e.preventDefault(); redoAction(); }}>↪</button>
+          
+          {/* ✅ زر تبديل تحويل الأرقام */}
+          <div className="tb-sep" />
+          <button
+            className={`tb-toggle-btn ${convertNumbers ? 'active' : ''}`}
+            onClick={() => setConvertNumbers(!convertNumbers)}
+            title={convertNumbers ? 'إيقاف تحويل الأرقام إلى عربية' : 'تفعيل تحويل الأرقام إلى عربية'}
+          >
+            {convertNumbers ? '🔢 إيقاف تحويل الأرقام' : '🔢 تحويل الأرقام لعربي'}
+          </button>
+          
           <div className="tb-sep" />
           <span style={{ fontSize: 11, color: '#94a3b8', padding: '0 4px', whiteSpace: 'nowrap', direction: 'rtl' }}>
             Tab ← خلية التالية &nbsp;|&nbsp; ↑↓←→ ← تنقل &nbsp;|&nbsp; Ctrl+S ← حفظ

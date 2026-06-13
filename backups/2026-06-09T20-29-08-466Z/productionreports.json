@@ -1,0 +1,32 @@
+[
+  {
+    "_id": "6a2865ca882d42a65410ffe6",
+    "stationId": "6a27c893804367a6e8ecf6ab",
+    "stationName": "المشير1",
+    "reportDate": "2026-06-09T00:00:00.000Z",
+    "invoiceNumber": "3636",
+    "voltage": "250/350",
+    "pump": "750",
+    "accountingNotes": "",
+    "createdBy": "69e8a53974875d363282827e",
+    "updatedBy": "69e8a53974875d363282827e",
+    "createdAt": "2026-06-09T19:13:14.490Z",
+    "updatedAt": "2026-06-09T21:32:21.197Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a286a1d3562ed5fb4951718",
+    "stationId": "6a27c893804367a6e8ecf6ab",
+    "stationName": "المشير1",
+    "reportDate": "2026-06-10T00:00:00.000Z",
+    "invoiceNumber": "2770",
+    "voltage": "250/350",
+    "pump": "1250",
+    "accountingNotes": "",
+    "createdBy": "69e8a53974875d363282827e",
+    "updatedBy": "69e8a53974875d363282827e",
+    "createdAt": "2026-06-09T19:31:41.353Z",
+    "updatedAt": "2026-06-09T21:41:09.751Z",
+    "__v": 0
+  }
+]

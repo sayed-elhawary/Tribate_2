@@ -5,19 +5,20 @@ const config: CapacitorConfig = {
   appName: 'NileMix',
   webDir: 'build',
   server: {
-    url: 'http://192.168.1.172:3000',
+    url: 'http://153.92.223.129:3001',
     cleartext: true,
+    androidScheme: 'http',  // ⬅️ السطر اللي محتاج يتضاف ده
   },
   android: {
     allowMixedContent: true,
   },
   plugins: {
     SplashScreen: {
-      launchShowDuration: 3000,       // ✅ الـ splash تظهر 3 ثواني
-      launchAutoHide: true,           // ✅ تختفي أوتوماتيك - الأضمن
-      backgroundColor: '#1A56DB',    // ✅ لون أزرق فوراً قبل الصورة
+      launchShowDuration: 3000,
+      launchAutoHide: true,
+      backgroundColor: '#1A56DB',
       androidSplashResourceName: 'splash',
-      androidScaleType: 'CENTER_INSIDE', // ✅ أفضل من CENTER_CROP للوجو
+      androidScaleType: 'CENTER_INSIDE',
       showSpinner: false,
       splashFullScreen: true,
       splashImmersive: true,

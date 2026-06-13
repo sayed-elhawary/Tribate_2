@@ -1,0 +1,25 @@
+[
+  {
+    "_id": "6a27cd23804367a6e8ecf74d",
+    "location": "امبابه",
+    "cameraType_mm": 0,
+    "cameraType_4m": 6,
+    "cameraType_5m": 6,
+    "cameraType_6m": 0,
+    "numCameras": 12,
+    "stabilizer": "",
+    "usb": "",
+    "inverter": "",
+    "routerType": "اورانج",
+    "screenType": "32",
+    "switchVoltage": "",
+    "switchPorts": "16",
+    "simNumber": "01023189757",
+    "simSerial": "",
+    "renewalDate": "2026-05-06T00:00:00.000Z",
+    "notes": "",
+    "createdAt": "2026-06-09T08:21:55.570Z",
+    "updatedAt": "2026-06-09T08:21:55.570Z",
+    "__v": 0
+  }
+]

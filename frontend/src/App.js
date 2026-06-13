@@ -1,3 +1,4 @@
+// frontend/src/App.js
 import { HashRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 
@@ -20,6 +21,7 @@ import MaintenanceReport from './pages/MaintenanceReport';
 import DriverFollowUp from './pages/DriverFollowUp';
 import StationExecutionData from './pages/StationExecutionData';
 import TribMovement from './TribMovement';
+import DailyProductionReport from './DailyProductionReport';
 
 // Components
 import ProtectedRoute from './components/ProtectedRoute';
@@ -37,7 +39,10 @@ function App() {
           <Route element={<ProtectedRoute />}>
             <Route path="/dashboard" element={<Dashboard />} />
 
-            {/* صفحات Admin + GPS فقط */}
+            {/* ═══════════════════════════════════════════════════
+               صفحات Admin + GPS فقط (إدارة كاملة)
+               مدير المحطة والموظف العادي لا يصلان إليها
+            ═══════════════════════════════════════════════════ */}
             <Route
               path="/client-data"
               element={
@@ -119,11 +124,15 @@ function App() {
               }
             />
 
-            {/* صفحات متاحة لـ admin + gps + employee */}
+            {/* ═══════════════════════════════════════════════════
+               صفحات متاحة لـ admin + gps + station_manager + employee
+               - station_manager (مدير محطة): متابعة فقط
+               - employee (موظف عادي): تسجيل تربات
+            ═══════════════════════════════════════════════════ */}
             <Route
               path="/station-execution"
               element={
-                <RoleBasedRoute allowedRoles={['admin', 'gps', 'employee']}>
+                <RoleBasedRoute allowedRoles={['admin', 'gps', 'station_manager', 'employee']}>
                   <StationExecutionData />
                 </RoleBasedRoute>
               }
@@ -131,7 +140,7 @@ function App() {
             <Route
               path="/trib-movement"
               element={
-                <RoleBasedRoute allowedRoles={['admin', 'gps', 'employee']}>
+                <RoleBasedRoute allowedRoles={['admin', 'gps', 'station_manager', 'employee']}>
                   <TribMovement />
                 </RoleBasedRoute>
               }
@@ -139,7 +148,7 @@ function App() {
             <Route
               path="/driver-followup"
               element={
-                <RoleBasedRoute allowedRoles={['admin', 'gps', 'employee']}>
+                <RoleBasedRoute allowedRoles={['admin', 'gps', 'station_manager', 'employee']}>
                   <DriverFollowUp />
                 </RoleBasedRoute>
               }
@@ -147,8 +156,22 @@ function App() {
             <Route
               path="/employee-housing"
               element={
-                <RoleBasedRoute allowedRoles={['admin', 'gps', 'employee']}>
+                <RoleBasedRoute allowedRoles={['admin', 'gps', 'station_manager', 'employee']}>
                   <EmployeeHousing />
+                </RoleBasedRoute>
+              }
+            />
+
+            {/* ═══════════════════════════════════════════════════
+               صفحة تقرير الإنتاج اليومي
+               الصلاحيات: admin, gps, station_manager فقط
+               (employee ليس له وصول إلى هذه الصفحة)
+            ═══════════════════════════════════════════════════ */}
+            <Route
+              path="/daily-production-report"
+              element={
+                <RoleBasedRoute allowedRoles={['admin', 'gps', 'station_manager']}>
+                  <DailyProductionReport />
                 </RoleBasedRoute>
               }
             />
@@ -163,4 +186,3 @@ function App() {
 }
 
 export default App;
-

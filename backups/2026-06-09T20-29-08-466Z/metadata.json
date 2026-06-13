@@ -1,0 +1,30 @@
+{
+  "backupDate": "2026-06-09T20:29:08.761Z",
+  "collectionsCount": 23,
+  "collections": [
+    "maintenancereports",
+    "driverfollowups",
+    "employees",
+    "cameras",
+    "stations",
+    "equipmentsims",
+    "pourlocations",
+    "gpsstocks",
+    "productionreports",
+    "housings",
+    "trips",
+    "companyequipments",
+    "users",
+    "violations",
+    "praccounts",
+    "mixers",
+    "deductions",
+    "notifications",
+    "documents",
+    "stationexecutions",
+    "tribemployees",
+    "clients",
+    "securitystaffs"
+  ],
+  "totalCollections": 20
+}

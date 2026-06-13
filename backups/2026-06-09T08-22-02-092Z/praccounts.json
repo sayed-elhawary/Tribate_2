@@ -1,0 +1,28 @@
+[
+  {
+    "_id": "6a27ca19804367a6e8ecf704",
+    "type": "invoice",
+    "date": "2026-06-09T00:00:00.000Z",
+    "description": "شراء كارت ميمور",
+    "totalAmount": 1000,
+    "notes": "",
+    "receipt": null,
+    "receipts": [],
+    "createdAt": "2026-06-09T08:08:57.891Z",
+    "updatedAt": "2026-06-09T08:11:21.158Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a27ca2f804367a6e8ecf710",
+    "type": "expense",
+    "date": "2026-06-09T00:00:00.000Z",
+    "invoiceId": "6a27ca19804367a6e8ecf704",
+    "amount": 700,
+    "notes": "صرف تمن 1 كارت ميموري",
+    "receipt": null,
+    "receipts": [],
+    "createdAt": "2026-06-09T08:09:19.662Z",
+    "updatedAt": "2026-06-09T08:09:19.662Z",
+    "__v": 0
+  }
+]

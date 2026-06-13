@@ -1,0 +1,189 @@
+[
+  {
+    "_id": "6a27e980896916105217ad8e",
+    "title": "📦 تربة جديدة مسجلة",
+    "message": "تم تسجيل تربة جديدة من امبابه بكمية 9 م³ إلى موقع امبابه",
+    "type": "new_trip",
+    "targetRole": "all",
+    "isRead": true,
+    "reviewedBy": null,
+    "priority": "medium",
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "_id": "6a27ee2f896916105217afdd",
+        "readAt": "2026-06-09T10:42:55.129Z"
+      }
+    ],
+    "createdAt": "2026-06-09T10:22:56.151Z",
+    "__v": 1
+  },
+  {
+    "_id": "6a2829d93fc32e5d4f01556e",
+    "title": "📦 تربة جديدة مسجلة",
+    "message": "تم تسجيل تربة جديدة من المشير1 بكمية 9 م³ إلى موقع بيت الوطن - رقم البون: 36363",
+    "type": "new_trip",
+    "targetRole": "all",
+    "isRead": true,
+    "reviewedBy": null,
+    "priority": "medium",
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "_id": "6a282bba3fc32e5d4f0156f1",
+        "readAt": "2026-06-09T15:05:30.767Z"
+      }
+    ],
+    "createdAt": "2026-06-09T14:57:29.269Z",
+    "__v": 1
+  },
+  {
+    "_id": "6a282e12507b2af2cf4a33e8",
+    "title": "📦 تربة جديدة مسجلة",
+    "message": "تم تسجيل تربة جديدة من المشير1 بكمية 9 م³ إلى موقع بيت الوطن - رقم البون: 3636",
+    "type": "new_trip",
+    "targetRole": "all",
+    "isRead": false,
+    "reviewedBy": null,
+    "priority": "medium",
+    "readBy": [],
+    "createdAt": "2026-06-09T15:15:30.414Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a283327edce0ef38cc60add",
+    "title": "📦 تربة جديدة مسجلة",
+    "message": "تم تسجيل تربة جديدة من المشير1 بكمية 6 م³ إلى موقع بيت الوطن م / رانيا اسكندر - رقم البون: 3636",
+    "type": "new_trip",
+    "targetRole": "all",
+    "isRead": false,
+    "reviewedBy": null,
+    "priority": "medium",
+    "readBy": [],
+    "createdAt": "2026-06-09T15:37:11.450Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a28385454a1ddb7cad49ac3",
+    "title": "📦 تربة جديدة مسجلة",
+    "message": "تم تسجيل تربة جديدة من المشير1 بكمية 9 م³ إلى موقع بيت الوطن م / رانيا اسكندر - رقم البون: 3636",
+    "type": "new_trip",
+    "targetRole": "all",
+    "isRead": true,
+    "reviewedBy": null,
+    "priority": "medium",
+    "readBy": [
+      {
+        "userId": "69e8a53974875d363282827e",
+        "_id": "6a28393354a1ddb7cad49cab",
+        "readAt": "2026-06-09T16:02:59.310Z"
+      }
+    ],
+    "createdAt": "2026-06-09T15:59:16.141Z",
+    "__v": 1
+  },
+  {
+    "_id": "6a2855b3fd01b5c5ddf25671",
+    "title": "✅ تمت مراجعة التربة",
+    "message": "تمت مراجعة التربة رقم d49ac0 بواسطة مدير النظام - رقم البون: 3636",
+    "type": "trip_reviewed",
+    "targetRole": "all",
+    "isRead": false,
+    "reviewedBy": "69e8a53974875d363282827e",
+    "priority": "medium",
+    "readBy": [],
+    "createdAt": "2026-06-09T18:04:35.790Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a2869433562ed5fb495147c",
+    "title": "📦 تربة جديدة مسجلة",
+    "message": "تم تسجيل تربة جديدة من المشير1 بكمية 5 م³ إلى موقع بيت الوطن م / رانيا اسكندر - رقم البون: 2552",
+    "type": "new_trip",
+    "targetRole": "all",
+    "isRead": false,
+    "reviewedBy": null,
+    "priority": "medium",
+    "readBy": [],
+    "createdAt": "2026-06-09T19:28:03.344Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a2869b73562ed5fb49515ef",
+    "title": "📦 تربة جديدة مسجلة",
+    "message": "تم تسجيل تربة جديدة من المشير1 بكمية 9 م³ إلى موقع بيت الوطن م / رانيا اسكندر - رقم البون: 2525",
+    "type": "new_trip",
+    "targetRole": "all",
+    "isRead": false,
+    "reviewedBy": null,
+    "priority": "medium",
+    "readBy": [],
+    "createdAt": "2026-06-09T19:29:59.451Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a2869d93562ed5fb4951679",
+    "title": "📦 تربة جديدة مسجلة",
+    "message": "تم تسجيل تربة جديدة من المشير1 بكمية 9 م³ إلى موقع بيت الوطن م / رانيا اسكندر - رقم البون: 2020",
+    "type": "new_trip",
+    "targetRole": "all",
+    "isRead": false,
+    "reviewedBy": null,
+    "priority": "medium",
+    "readBy": [],
+    "createdAt": "2026-06-09T19:30:33.535Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a286fb12d6dc236befdb055",
+    "title": "📦 تربة جديدة مسجلة",
+    "message": "تم تسجيل تربة جديدة من المشير1 بكمية 9 م³ إلى موقع بيت الوطن م / رانيا اسكندر - رقم البون: 2000",
+    "type": "new_trip",
+    "targetRole": "all",
+    "isRead": false,
+    "reviewedBy": null,
+    "priority": "medium",
+    "readBy": [],
+    "createdAt": "2026-06-09T19:55:29.962Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a2871d9c5bdd90aa491160b",
+    "title": "📦 تربة جديدة مسجلة",
+    "message": "تم تسجيل تربة جديدة من المشير1 بكمية 9 م³ إلى موقع بيت الوطن م / رانيا اسكندر - رقم البون: 55",
+    "type": "new_trip",
+    "targetRole": "all",
+    "isRead": false,
+    "reviewedBy": null,
+    "priority": "medium",
+    "readBy": [],
+    "createdAt": "2026-06-09T20:04:41.283Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a287241c5bdd90aa4911757",
+    "title": "📦 تربة جديدة مسجلة",
+    "message": "تم تسجيل تربة جديدة من المشير1 بكمية 9 م³ إلى موقع بيت الوطن م / رانيا اسكندر - رقم البون: 90",
+    "type": "new_trip",
+    "targetRole": "all",
+    "isRead": false,
+    "reviewedBy": null,
+    "priority": "medium",
+    "readBy": [],
+    "createdAt": "2026-06-09T20:06:25.537Z",
+    "__v": 0
+  },
+  {
+    "_id": "6a2873189d6579381c98f18a",
+    "title": "📦 تربة جديدة مسجلة",
+    "message": "تم تسجيل تربة جديدة من المشير1 بكمية 9 م³ إلى موقع بيت الوطن م / رانيا اسكندر - رقم البون: 100",
+    "type": "new_trip",
+    "targetRole": "all",
+    "isRead": false,
+    "reviewedBy": null,
+    "priority": "medium",
+    "readBy": [],
+    "createdAt": "2026-06-09T20:10:00.367Z",
+    "__v": 0
+  }
+]
